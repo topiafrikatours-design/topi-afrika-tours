@@ -1,0 +1,17 @@
+{
+  "name": "topi-afrika-tours",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Topi Afrika Tours backend service for Cloud Run and Google Workspace integrations",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
