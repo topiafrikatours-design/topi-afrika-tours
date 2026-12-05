@@ -6,8 +6,12 @@ on:
   workflow_dispatch:
 
 env:
+  PROJECT_ID: project-7414d077-67ee-4d6f-8aa
+  REGION: us-central1
   SERVICE_NAME: topi-afrika-tours
   RUNTIME_SA: topi-afrika-tours-sa@project-7414d077-67ee-4d6f-8aa.iam.gserviceaccount.com
+  WIF_PROVIDER: projects/998630623944/locations/global/workloadIdentityPools/github-actions-pool/providers/github-oidc-provider
+  DEPLOYER_SA: github-actions-deployer@project-7414d077-67ee-4d6f-8aa.iam.gserviceaccount.com
 
 permissions:
   contents: read
@@ -27,15 +31,15 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
-          project_id: ${{ vars.GCP_PROJECT_ID }}
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          project_id: ${{ env.PROJECT_ID }}
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOYER_SA }}
 
       - name: Deploy to Cloud Run
         uses: google-github-actions/deploy-cloudrun@v2
         with:
           service: ${{ env.SERVICE_NAME }}
           source: .
-          project_id: ${{ vars.GCP_PROJECT_ID }}
-          region: ${{ vars.GCP_REGION }}
+          project_id: ${{ env.PROJECT_ID }}
+          region: ${{ env.REGION }}
           service_account: ${{ env.RUNTIME_SA }}
