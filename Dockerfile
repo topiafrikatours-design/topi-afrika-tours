@@ -7,6 +7,7 @@ COPY package*.json ./
 RUN npm install --omit=dev --no-audit --no-fund
 
 COPY --chown=node:node src ./src
+COPY --chown=node:node public ./public
 USER node
 
 ENV PORT=8080
