@@ -1,4 +1,4 @@
-# TOPI AFRIKA — A Premier Hospitality & Travel Company
+# TOPI AFRIKA - A Premier Hospitality & Travel Company
 
 Full-stack web application and itinerary inquiry platform for **Topi Afrika**, anchored by the **Fairmont Kenya All-Three Circuit Series** (*Fairmont The Norfolk* in Nairobi, *Fairmont Mount Kenya Safari Club* in Nanyuki, and *Fairmont Mara Safari Club* in the Maasai Mara) and deployed automatically to **Google Cloud Run** via GitHub Actions.
 
