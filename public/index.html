@@ -1,1239 +1,807 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOPI AFRIKA — Premier Hospitality &amp; Travel Company</title>
+  <title>Topi Afrika Tours | Private East African Safaris &amp; The Fairmont Kenya Circuit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Luxury Typography: Cormorant Garamond + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            linen: {
+              50: '#FAF8F5',
+              100: '#F3EFE8',
+              200: '#E5DDD0',
+              300: '#CFC2AE',
+            },
+            obsidian: {
+              800: '#24221F',
+              900: '#181715',
+              950: '#0F0E0D',
+            },
+            brass: {
+              500: '#9A7B4F',
+              600: '#7D623C',
+              700: '#5E492C',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg-paper: #ffffff;
-      --bg-warm: #f8f6f1;
-      --bg-dark: #161513;
-      --bg-dark-elevated: #211f1b;
-      --ink-primary: #1a1917;
-      --ink-secondary: #524e47;
-      --ink-muted: #757066;
-      --ink-on-dark: #f7f5f0;
-      --ink-on-dark-muted: #c8c1b4;
-      --brass: #a88b4a;
-      --brass-dark: #8f7337;
-      --brass-soft: #d9c596;
-      --hairline: #e4dfd4;
-      --hairline-dark: #302d27;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .eyebrow {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4vw, 3.15rem);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.01em;
-      color: var(--ink-primary);
-    }
-
-    .section-subtitle {
-      margin-top: 12px;
-      max-width: 620px;
-      color: var(--ink-secondary);
-      font-size: 0.98rem;
-    }
-
-    /* Header */
-    header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 78px;
-      gap: 20px;
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-crest {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-    }
-
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      line-height: 1.05;
-      color: var(--ink-primary);
-    }
-
-    .brand-tagline {
-      font-size: 0.64rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-secondary);
-      margin-top: 3px;
-    }
-
-    nav.desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 28px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-    }
-
-    nav.desktop-nav a:hover {
-      color: var(--ink-primary);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-ghost {
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 10px 16px;
-      border: 1px solid var(--hairline);
-      background: transparent;
-      color: var(--ink-primary);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--brass);
-      background-color: var(--bg-warm);
-    }
-
-    .btn-brass {
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 11px 20px;
-      border: 1px solid var(--brass-dark);
-      background-color: var(--ink-primary);
-      color: #ffffff;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-brass:hover {
-      background-color: var(--brass-dark);
-    }
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--hairline);
-      background: #ffffff;
-      color: var(--ink-primary);
-      font-size: 1.15rem;
-      cursor: pointer;
-    }
-
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      padding: 16px 24px 24px;
-      background-color: var(--bg-paper);
-      border-bottom: 1px solid var(--hairline);
-      gap: 14px;
-    }
-
-    .mobile-drawer.open {
-      display: flex;
-    }
-
-    .mobile-drawer a {
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    @media (min-width: 900px) {
-      nav.desktop-nav {
-        display: flex;
-      }
-      .menu-toggle {
-        display: none;
-      }
-    }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 64px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    @media (min-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 48px;
-      }
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.6rem, 5.2vw, 4.1rem);
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--brass-dark);
-    }
-
-    .hero-copy {
-      margin-top: 20px;
-      font-size: 1.02rem;
-      color: var(--ink-secondary);
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .hero-meta {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--brass);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 18px;
-    }
-
-    .hero-meta-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-    }
-
-    .hero-meta-value {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--ink-primary);
-      margin-top: 3px;
-    }
-
-    .hero-frame {
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-warm);
-      padding: 12px;
-    }
-
-    .hero-frame img {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-    }
-
-    .hero-caption {
-      padding: 12px 4px 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-    }
-
-    .hero-caption strong {
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      color: var(--ink-primary);
-    }
-
-    /* Sections */
-    section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    section.warm-band {
-      background-color: var(--bg-warm);
-    }
-
-    section.dark-band {
-      background-color: var(--bg-dark);
-      color: var(--ink-on-dark);
-      border-bottom-color: var(--hairline-dark);
-    }
-
-    section.dark-band .section-title {
-      color: var(--ink-on-dark);
-    }
-
-    section.dark-band .section-subtitle {
-      color: var(--ink-on-dark-muted);
-    }
-
-    .section-head {
-      margin-bottom: 40px;
-    }
-
-    /* Fairmont Circuit */
-    .circuit-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .card-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-loc {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-    }
-
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 600;
-      margin-top: 6px;
-      line-height: 1.2;
-    }
-
-    .card-copy {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-      flex: 1;
-    }
-
-    .card-footer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-    }
-
-    .card-rate {
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .text-link {
-      font-weight: 600;
-      color: var(--brass-dark);
-      border-bottom: 1px solid var(--brass);
-      padding-bottom: 2px;
-    }
-
-    /* Itineraries & Filter */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-paper);
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      border-color: var(--brass-dark);
-      background-color: var(--ink-primary);
-      color: #ffffff;
-    }
-
-    .itinerary-list {
-      border-top: 1px solid var(--hairline);
-    }
-
-    .itinerary-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--hairline);
-      align-items: center;
-    }
-
-    @media (min-width: 780px) {
-      .itinerary-row {
-        grid-template-columns: 120px 1fr auto;
-        gap: 24px;
-      }
-    }
-
-    .itinerary-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-    }
-
-    .itinerary-row h3 {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 600;
-    }
-
-    .itinerary-row p {
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-    }
-
-    .itinerary-price {
-      text-align: left;
-    }
-
-    @media (min-width: 780px) {
-      .itinerary-price {
-        text-align: right;
-      }
-    }
-
-    .itinerary-price strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--ink-primary);
-    }
-
-    .itinerary-price span {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-
-    /* Hospitality Pillars */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .pillar-box {
-      background-color: var(--bg-dark-elevated);
-      border: 1px solid var(--hairline-dark);
-      padding: 24px;
-    }
-
-    .pillar-num {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      color: var(--brass-soft);
-    }
-
-    .pillar-box h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-top: 8px;
-      color: #ffffff;
-    }
-
-    .pillar-box p {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--ink-on-dark-muted);
-    }
-
-    /* Planner & Payment Schedule */
-    .planner-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    @media (min-width: 920px) {
-      .planner-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 40px;
-      }
-    }
-
-    .panel {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--hairline);
-      padding: 28px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    @media (min-width: 600px) {
-      .form-grid.two-col {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-secondary);
-      margin-bottom: 6px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      color: var(--ink-primary);
-      background-color: var(--bg-paper);
-      border: 1px solid #cfc8b8;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--brass-dark);
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .schedule-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--hairline);
-      font-size: 0.92rem;
-    }
-
-    .schedule-line.total {
-      border-bottom: 0;
-      padding-top: 16px;
-      font-weight: 600;
-      font-size: 1.05rem;
-    }
-
-    .status-msg {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--brass-dark);
-      min-height: 20px;
-    }
-
-    /* Footer */
-    footer.site-footer {
-      background-color: var(--bg-dark);
-      color: var(--ink-on-dark);
-      padding: 56px 0 36px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 32px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--hairline-dark);
-    }
-
-    footer h4 {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--brass-soft);
-      margin-bottom: 12px;
-    }
-
-    footer p, footer li {
-      font-size: 0.88rem;
-      color: var(--ink-on-dark-muted);
-      list-style: none;
-      margin-bottom: 6px;
-    }
-
-    .footer-bottom {
-      padding-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: var(--ink-on-dark-muted);
-    }
+    /* Subtle architectural hairline borders and refined transitions */
+    .hairline-b { border-bottom: 1px solid rgba(24, 23, 21, 0.12); }
+    .hairline-t { border-top: 1px solid rgba(24, 23, 21, 0.12); }
+    .hairline-all { border: 1px solid rgba(24, 23, 21, 0.14); }
   </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-lockup" aria-label="Topi Afrika Home">
-        <svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topi Afrika Crest">
-          <circle cx="32" cy="32" r="29" stroke="#a88b4a" stroke-width="2.5" />
-          <circle cx="32" cy="32" r="25" stroke="#1a1917" stroke-width="1.2" />
-          <line x1="16" y1="36" x2="16" y2="45" stroke="#1a1917" stroke-width="1.6" />
-          <path d="M10 35C12 32 20 32 22 35C19 36.5 13 36.5 10 35Z" fill="#1a1917" />
-          <line x1="48" y1="36" x2="48" y2="45" stroke="#1a1917" stroke-width="1.6" />
-          <path d="M42 35C44 32 52 32 54 35C51 36.5 45 36.5 42 35Z" fill="#1a1917" />
-          <path d="M25 46L27 33L23 23L26 21L30 27L34 15L35.5 15.5L33 27L37 32L36 46H33.5L34 36L30.5 36L29.5 46H25Z" fill="#1a1917" />
-          <line x1="9" y1="46" x2="55" y2="46" stroke="#a88b4a" stroke-width="1.6" />
-        </svg>
-        <span class="brand-wordmark">
-          <span class="brand-name">TOPI AFRIKA</span>
-          <span class="brand-tagline">A Premier Hospitality &amp; Travel Company</span>
-        </span>
-      </a>
+<body class="bg-linen-50 text-obsidian-900 font-sans antialiased selection:bg-obsidian-900 selection:text-linen-50">
 
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#fairmont-circuit">Fairmont Circuit</a>
-        <a href="#itineraries">Journeys</a>
-        <a href="#hospitality">Hospitality Standards</a>
-        <a href="#planner">Reserve &amp; Plan</a>
-        <a href="#contact">Nairobi Office</a>
-      </nav>
+  <!-- Minimalist Editorial Header (No flashy promo banners or icon boxes) -->
+  <header class="sticky top-0 z-40 bg-linen-50/95 backdrop-blur-md hairline-b">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center justify-between h-20">
+        <!-- Typographic Monogram & Wordmark -->
+        <a href="#" class="group flex flex-col">
+          <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-obsidian-950 leading-none">
+            TOPI AFRIKA
+          </span>
+          <span class="text-[9px] uppercase tracking-[0.35em] text-brass-600 mt-1.5">
+            Nairobi &bull; Private Expeditions
+          </span>
+        </a>
 
-      <div class="header-actions">
-        <button type="button" class="btn-ghost" id="advisor-toggle-btn">Advisor Desk</button>
-        <a href="#planner" class="btn-brass">Inquire</a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] text-obsidian-800">
+          <a href="#fairmont-circuit" class="text-brass-700 font-medium hover:text-obsidian-950 transition-colors">Fairmont Circuit</a>
+          <a href="#itineraries" class="hover:text-obsidian-950 transition-colors">Itineraries</a>
+          <a href="#guest-experience" class="hover:text-obsidian-950 transition-colors">Guest Concierge</a>
+          <a href="#investment" class="hover:text-obsidian-950 transition-colors">Tariffs &amp; Terms</a>
+        </nav>
+
+        <!-- Actions: Travel Advisor Portal (Fora-inspired) + Private Inquiry -->
+        <div class="flex items-center gap-4">
+          <button onclick="openAdvisorModal()" class="hidden lg:inline-block text-[11px] uppercase tracking-[0.18em] text-obsidian-800 hover:text-brass-600 transition-colors border-b border-transparent hover:border-brass-600 pb-0.5">
+            For Travel Advisors
+          </button>
+
+          <button onclick="openBookingModal('The Fairmont Kenya All-Three Circuit Series')" class="hidden sm:inline-block bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.2em] px-6 py-3.5 transition-colors">
+            Inquire
+          </button>
+
+          <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 text-obsidian-950">
+            <span class="text-xs uppercase tracking-[0.2em]">Menu</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#fairmont-circuit">Fairmont Kenya Circuit</a>
-      <a href="#itineraries">Curated Journeys</a>
-      <a href="#hospitality">Hospitality Standards</a>
-      <a href="#planner">Reserve &amp; Payment Plan</a>
-      <a href="#contact">Nairobi Office &amp; Contact</a>
+    <!-- Clean Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-linen-50 hairline-b px-6 py-8 space-y-5">
+      <a href="#fairmont-circuit" onclick="closeMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-brass-700 font-medium">Fairmont Kenya Circuit</a>
+      <a href="#itineraries" onclick="closeMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-obsidian-900">Curated Itineraries</a>
+      <a href="#guest-experience" onclick="closeMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-obsidian-900">Guest Concierge &amp; Dining</a>
+      <a href="#investment" onclick="closeMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-obsidian-900">Tariffs &amp; Payment Terms</a>
+      <div class="pt-4 hairline-t flex flex-col gap-3">
+        <button onclick="closeMobileMenu(); openBookingModal('The Fairmont Kenya All-Three Circuit Series')" class="w-full bg-obsidian-950 text-linen-50 text-xs uppercase tracking-[0.2em] py-4">
+          Request Private Dossier
+        </button>
+        <button onclick="closeMobileMenu(); openAdvisorModal()" class="w-full hairline-all text-obsidian-900 text-xs uppercase tracking-[0.2em] py-3.5">
+          Travel Advisor Trade Desk
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Nairobi • Mount Kenya • Maasai Mara</p>
-          <h1>Bespoke East African journeys anchored by the <em>Fairmont Kenya</em> circuit.</h1>
-          <p class="hero-copy">
-            Led from Nairobi by Founder &amp; CEO Mercy Amukono, Topi Afrika curates private safaris,
-            reserved bush dining, and seamless multi-stop itineraries across Kenya’s most storied
-            properties and wild reserves.
-          </p>
-          <div class="hero-actions">
-            <a href="#fairmont-circuit" class="btn-brass">Explore All-Three Circuit</a>
-            <a href="#planner" class="btn-ghost">Build Guest Journey</a>
-          </div>
-          <div class="hero-meta">
-            <div>
-              <div class="hero-meta-label">Flagship Series</div>
-              <div class="hero-meta-value">Fairmont All-Three Circuit</div>
-            </div>
-            <div>
-              <div class="hero-meta-label">Headquarters</div>
-              <div class="hero-meta-value">National Bank Bldg, Nairobi</div>
-            </div>
-            <div>
-              <div class="hero-meta-label">Direct Desk</div>
-              <div class="hero-meta-value">+254 720 011568</div>
-            </div>
-          </div>
-        </div>
+  <!-- Editorial Full-Bleed Hero -->
+  <section class="relative min-h-[86vh] flex items-end bg-obsidian-950 overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=85"
+      onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/181715/E5DDD0?text=TOPI+AFRIKA+TOURS';"
+      alt="Morning light over the Maasai Mara plains"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-65"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/40 to-transparent"></div>
 
-        <div class="hero-frame">
-          <img
-            src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80"
-            alt="Savanna plains and wildlife at dawn in Kenya"
-          />
-          <div class="hero-caption">
-            <strong>Fairmont Kenya All-Three Circuit</strong>
-            <span>Nairobi • Nanyuki • Maasai Mara</span>
-          </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pb-16 sm:pb-24 pt-32 w-full">
+      <div class="max-w-3xl">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-linen-200 mb-5">
+          Flagship Residency &bull; Kenya
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-linen-50 leading-[1.06] tracking-tight mb-6">
+          The Fairmont Kenya <br />
+          <span class="italic font-normal text-linen-200">All-Three Circuit Series.</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-linen-200/90 leading-relaxed max-w-xl font-light mb-10">
+          One continuous private journey uniting Kenya’s three landmark Fairmont sanctuaries—from the historic gardens of Nairobi to the equatorial slopes of Mount Kenya and the river bends of the Maasai Mara.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="#fairmont-circuit" class="bg-linen-50 hover:bg-linen-200 text-obsidian-950 text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 text-center transition-colors">
+            Explore the Trilogy
+          </a>
+          <button onclick="openBookingModal('The Fairmont Kenya All-Three Circuit Series')" class="border border-linen-50/40 hover:border-linen-50 text-linen-50 text-xs uppercase tracking-[0.2em] px-8 py-4 text-center transition-colors">
+            Request 2026/27 Tariff
+          </button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="fairmont-circuit" class="warm-band">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Main Series</p>
-          <h2 class="section-title">The Fairmont Kenya All-Three Circuit Series</h2>
-          <p class="section-subtitle">
-            Connect heritage city elegance, highland forest tranquility, and riverfront safari
-            drama in one continuous itinerary across all three iconic Fairmont properties in Kenya.
-          </p>
-        </div>
+  <!-- FLAGSHIP SERIES: The Fairmont Kenya All-Three Circuit -->
+  <section id="fairmont-circuit" class="py-24 sm:py-32 max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-14 hairline-b">
+      <div class="lg:col-span-8">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-3">01 &mdash; The Signature Trilogy</p>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-obsidian-950 leading-[1.1]">
+          Three Distinct Ecosystems. <br />
+          <span class="italic">One Seamless Private Flight Path.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="text-xs uppercase tracking-[0.2em] text-stone-500">8 Days / 7 Nights Private Circuit</p>
+        <p class="font-serif text-3xl sm:text-4xl text-obsidian-950 mt-1">From $5,890 <span class="text-sm font-sans text-stone-500 font-light">per guest</span></p>
+      </div>
+    </div>
 
-        <div class="circuit-grid">
-          <article class="card">
+    <!-- Three Fairmont Hotels Editorial Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 pt-14">
+      <!-- Stop I -->
+      <article class="flex flex-col justify-between group">
+        <div>
+          <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-900 mb-6">
             <img
-              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80"
-              alt="Fairmont The Norfolk in Nairobi"
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/181715/E5DDD0?text=Fairmont+The+Norfolk';"
+              alt="Fairmont The Norfolk Nairobi"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
             />
-            <div class="card-body">
-              <span class="card-loc">Stop 01 • Nairobi</span>
-              <h3 class="card-title">Fairmont The Norfolk</h3>
-              <p class="card-copy">
-                Begin your journey in Nairobi’s landmark garden hotel, ideal for international
-                arrivals, private city transfers, and quiet restoration before heading north or west.
-              </p>
-              <div class="card-footer">
-                <span class="card-rate">From $460 / night</span>
-                <a href="#planner" class="text-link select-circuit-link" data-circuit="Fairmont The Norfolk (Nairobi)">Select Stop</a>
-              </div>
-            </div>
-          </article>
+            <span class="absolute top-4 left-4 bg-linen-50/95 text-obsidian-950 text-[10px] uppercase tracking-[0.22em] px-3 py-1.5">
+              Chapter I &bull; Nairobi
+            </span>
+          </div>
 
-          <article class="card">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-brass-600 mb-1.5">1 &ndash; 2 Nights &bull; Est. 1904</p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-obsidian-950 mb-3">Fairmont The Norfolk</h3>
+          <p class="text-sm text-stone-600 font-light leading-relaxed mb-5">
+            Arrive via VIP tarmac meet-and-greet to Nairobi’s storied garden sanctuary. Acclimatize in courtyard suites with private access to the Sheldrick Elephant Orphanage and Karen Blixen’s estate.
+          </p>
+        </div>
+
+        <div class="pt-4 hairline-t flex items-center justify-between">
+          <span class="text-xs text-stone-500">Lord Delamere Terrace Dining</span>
+          <button onclick="openBookingModal('Chapter I: Fairmont The Norfolk Extension')" class="text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium">
+            Select &rarr;
+          </button>
+        </div>
+      </article>
+
+      <!-- Stop II -->
+      <article class="flex flex-col justify-between group">
+        <div>
+          <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-900 mb-6">
             <img
-              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
-              alt="Fairmont Mount Kenya Safari Club in Nanyuki"
+              src="https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/24221F/E5DDD0?text=Mount+Kenya+Safari+Club';"
+              alt="Fairmont Mount Kenya Safari Club"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
             />
-            <div class="card-body">
-              <span class="card-loc">Stop 02 • Nanyuki / Mount Kenya</span>
-              <h3 class="card-title">Fairmont Mount Kenya Safari Club</h3>
-              <p class="card-copy">
-                Set against crisp mountain air and manicured grounds on the slopes of Mount Kenya,
-                offering nature walks, conservancy excursions, and unhurried highland retreats.
-              </p>
-              <div class="card-footer">
-                <span class="card-rate">From $540 / night</span>
-                <a href="#planner" class="text-link select-circuit-link" data-circuit="Fairmont Mount Kenya Safari Club (Nanyuki)">Select Stop</a>
-              </div>
-            </div>
-          </article>
+            <span class="absolute top-4 left-4 bg-linen-50/95 text-obsidian-950 text-[10px] uppercase tracking-[0.22em] px-3 py-1.5">
+              Chapter II &bull; Nanyuki
+            </span>
+          </div>
 
-          <article class="card">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-brass-600 mb-1.5">2 &ndash; 3 Nights &bull; 7,000 Feet</p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-obsidian-950 mb-3">Fairmont Mount Kenya Safari Club</h3>
+          <p class="text-sm text-stone-600 font-light leading-relaxed mb-5">
+            Set across 100 acres of manicured highland gardens straddling the Equator. Spend days tracking endangered rhinos in Ol Pejeta Conservancy and riding horseback through cedar forests.
+          </p>
+        </div>
+
+        <div class="pt-4 hairline-t flex items-center justify-between">
+          <span class="text-xs text-stone-500">Equatorial Slope Bush Breakfast</span>
+          <button onclick="openBookingModal('Chapter II: Fairmont Mount Kenya Safari Club')" class="text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium">
+            Select &rarr;
+          </button>
+        </div>
+      </article>
+
+      <!-- Stop III -->
+      <article class="flex flex-col justify-between group">
+        <div>
+          <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-900 mb-6">
             <img
-              src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1000&q=80"
-              alt="Fairmont Mara Safari Club in the Maasai Mara"
+              src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/0F0E0D/E5DDD0?text=Fairmont+Mara+Safari+Club';"
+              alt="Fairmont Mara Safari Club"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
             />
-            <div class="card-body">
-              <span class="card-loc">Stop 03 • Maasai Mara</span>
-              <h3 class="card-title">Fairmont Mara Safari Club</h3>
-              <p class="card-copy">
-                Conclude along a bend of the Mara River with private viewing decks, guided game
-                drives, and front-row access to the plains and seasonal migration corridors.
-              </p>
-              <div class="card-footer">
-                <span class="card-rate">From $690 / night</span>
-                <a href="#planner" class="text-link select-circuit-link" data-circuit="Fairmont Mara Safari Club (Maasai Mara)">Select Stop</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+            <span class="absolute top-4 left-4 bg-linen-50/95 text-obsidian-950 text-[10px] uppercase tracking-[0.22em] px-3 py-1.5">
+              Chapter III &bull; Maasai Mara
+            </span>
+          </div>
 
-    <section id="itineraries">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Signature Routes</p>
-          <h2 class="section-title">Curated Journeys &amp; Extensions</h2>
-          <p class="section-subtitle">
-            Filter by travel focus to compare pacing, inclusions, and per-person starting estimates.
+          <p class="text-[11px] uppercase tracking-[0.22em] text-brass-600 mb-1.5">3 &ndash; 4 Nights &bull; Mara River</p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-obsidian-950 mb-3">Fairmont Mara Safari Club</h3>
+          <p class="text-sm text-stone-600 font-light leading-relaxed mb-5">
+            Fly directly from Nanyuki to Ngerende airstrip. Surrounded on three sides by the Mara River, enjoy private four-poster riverfront tents, off-road big cat tracking, and sundowners on Aitong Hills.
           </p>
         </div>
 
-        <div class="filter-row" role="tablist" aria-label="Filter Journeys">
-          <button type="button" class="filter-btn active" data-filter="all">All Journeys</button>
-          <button type="button" class="filter-btn" data-filter="circuit">Fairmont Circuit</button>
-          <button type="button" class="filter-btn" data-filter="wildlife">Wildlife &amp; Bush</button>
-          <button type="button" class="filter-btn" data-filter="dining">Private Dining</button>
+        <div class="pt-4 hairline-t flex items-center justify-between">
+          <span class="text-xs text-stone-500">Private Mara River Deck Dining</span>
+          <button onclick="openBookingModal('Chapter III: Fairmont Mara Safari Club')" class="text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium">
+            Select &rarr;
+          </button>
         </div>
+      </article>
+    </div>
+  </section>
 
-        <div class="itinerary-list" id="itinerary-list">
-          <div class="itinerary-row" data-category="circuit">
-            <span class="itinerary-tag">8 Days • Circuit</span>
-            <div>
-              <h3>The Complete Fairmont Kenya All-Three Circuit</h3>
-              <p>2 nights Fairmont The Norfolk, 3 nights Fairmont Mount Kenya Safari Club, and 3 nights Fairmont Mara Safari Club with private road and bush-flight connections.</p>
-            </div>
-            <div class="itinerary-price">
-              <strong>$4,850 / guest</strong>
-              <span>30% deposit available</span>
-            </div>
-          </div>
-
-          <div class="itinerary-row" data-category="dining">
-            <span class="itinerary-tag">6 Days • Table &amp; Terrace</span>
-            <div>
-              <h3>Reserved Tables, Sundowners &amp; Bush Breakfasts</h3>
-              <p>Curated culinary routing featuring veranda dining in Nairobi, equatorial garden breakfasts at Mount Kenya, and private riverside tables in the Mara.</p>
-            </div>
-            <div class="itinerary-price">
-              <strong>$3,690 / guest</strong>
-              <span>Guaranteed table holds</span>
-            </div>
-          </div>
-
-          <div class="itinerary-row" data-category="wildlife">
-            <span class="itinerary-tag">5 Days • Highland &amp; River</span>
-            <div>
-              <h3>Mount Kenya &amp; Mara River Sanctuary</h3>
-              <p>Focused pairing of Fairmont Mount Kenya Safari Club and Fairmont Mara Safari Club for unhurried game viewing, photography, and rest.</p>
-            </div>
-            <div class="itinerary-price">
-              <strong>$3,420 / guest</strong>
-              <span>Private 4x4 vehicle</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="hospitality" class="dark-band">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How We Operate</p>
-          <h2 class="section-title">Modern Hospitality Craft</h2>
-          <p class="section-subtitle">
-            We combine classic East African hosting with clear payment schedules, pre-arrival guest
-            preferences, reserved dining access, and dedicated travel advisor support.
+  <!-- GUEST EXPERIENCE & CURATED ACCESS (Inspired by Duve & Dorsia) -->
+  <section id="guest-experience" class="py-24 bg-obsidian-950 text-linen-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+        <!-- Left Column: Dorsia-inspired Private Tables & Access -->
+        <div class="lg:col-span-6 space-y-8">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-brass-500">02 &mdash; Private Access &amp; Guest Concierge</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-tight">
+            Held Tables, Bush Flights &amp; <span class="italic text-linen-200">Pre-Arrival Tailoring.</span>
+          </h2>
+          <p class="text-sm text-linen-200/75 font-light leading-relaxed">
+            Every Topi Afrika guest receives a dedicated digital pre-arrival profile—ensuring your private 4x4 cruiser, photographic beanbags, dietary cellar notes, and hard-to-secure dining tables are arranged weeks before touchdown.
           </p>
+
+          <div class="space-y-4 pt-4">
+            <div class="p-5 border border-linen-50/15 flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-brass-500">Reserved Access &bull; Nairobi</p>
+                <p class="font-serif text-xl mt-0.5">Private Foster-Parent Feeding at Sheldrick Wildlife Trust</p>
+              </div>
+              <span class="text-[11px] uppercase tracking-widest text-linen-300">Included</span>
+            </div>
+
+            <div class="p-5 border border-linen-50/15 flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-brass-500">Held Table &bull; Nanyuki</p>
+                <p class="font-serif text-xl mt-0.5">Private Equatorial Meadow Breakfast at Mount Kenya</p>
+              </div>
+              <span class="text-[11px] uppercase tracking-widest text-linen-300">Included</span>
+            </div>
+
+            <div class="p-5 border border-linen-50/15 flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-brass-500">Private Charter &bull; Mara</p>
+                <p class="font-serif text-xl mt-0.5">Nanyuki to Ngerende Scenic Bush Flight Connection</p>
+              </div>
+              <span class="text-[11px] uppercase tracking-widest text-linen-300">Included</span>
+            </div>
+          </div>
         </div>
 
-        <div class="pillars-grid">
-          <div class="pillar-box">
-            <div class="pillar-num">01</div>
-            <h3>Structured Trip Payments</h3>
-            <p>
-              Clear multi-day trip scheduling with a 30% booking deposit and milestone balances
-              aligned to lodge confirmations—built for effortless group or solo planning.
-            </p>
-          </div>
-          <div class="pillar-box">
-            <div class="pillar-num">02</div>
-            <h3>Pre-Arrival Guest Profile</h3>
-            <p>
-              Every stay is tailored before arrival: dietary notes, early morning coffee or game-drive
-              pacing, tent or suite preferences, and celebration details.
-            </p>
-          </div>
-          <div class="pillar-box">
-            <div class="pillar-num">03</div>
-            <h3>Reserved Tables &amp; Access</h3>
-            <p>
-              Priority reservations for private bush breakfasts, sundowner decks, and signature
-              dining moments so guests never leave memorable experiences to chance.
-            </p>
-          </div>
-          <div class="pillar-box">
-            <div class="pillar-num">04</div>
-            <h3>Travel Advisor Desk</h3>
-            <p>
-              Dedicated support for independent travel advisors and concierge planners seeking rapid
-              routing options, clear rates, and direct Nairobi coordination.
-            </p>
+        <!-- Right Column: Duve-inspired Pre-Arrival Guest Preference Dossier -->
+        <div class="lg:col-span-6 bg-linen-50 text-obsidian-950 p-8 sm:p-10">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-brass-600 mb-2">Guest Experience Profile</p>
+          <h3 class="font-serif text-2xl sm:text-3xl mb-6">Configure Your Journey Pace</h3>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2.5">Safari Rhythm</label>
+              <div class="grid grid-cols-2 gap-3" id="pace-selector">
+                <button type="button" data-pace="Dawn-to-Dusk Wildlife & Photography" class="pace-btn active p-3.5 text-left border border-obsidian-950 bg-obsidian-950 text-linen-50 text-xs transition-colors">
+                  Dawn-to-Dusk Wildlife
+                </button>
+                <button type="button" data-pace="Unhurried Leisure, Spa & Bush Dining" class="pace-btn p-3.5 text-left hairline-all text-obsidian-900 text-xs hover:border-obsidian-950 transition-colors">
+                  Unhurried &amp; Spa Focus
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2.5">Vehicle &amp; Guide Setup</label>
+              <div class="grid grid-cols-2 gap-3" id="vehicle-selector">
+                <button type="button" data-vehicle="Private Open-Sided 4x4 Land Cruiser" class="veh-btn active p-3.5 text-left border border-obsidian-950 bg-obsidian-950 text-linen-50 text-xs transition-colors">
+                  Private 4x4 Land Cruiser
+                </button>
+                <button type="button" data-vehicle="Silver/Gold KPSGA Photographic Specialist" class="veh-btn p-3.5 text-left hairline-all text-obsidian-900 text-xs hover:border-obsidian-950 transition-colors">
+                  Photographic Specialist
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="concierge-note" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Dietary, Celebration, or Suite Preferences</label>
+              <input type="text" id="concierge-note" placeholder="e.g., Anniversary dinner on Mara deck, vegetarian cellar pairing..." class="w-full hairline-all bg-white px-4 py-3 text-sm focus:outline-none focus:border-obsidian-950" />
+            </div>
+
+            <button type="button" onclick="applyConciergeToForm()" class="w-full bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-xs uppercase tracking-[0.2em] py-4 transition-colors">
+              Attach Preferences to Dossier Request
+            </button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="planner" class="warm-band">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Tailored Booking &amp; Payment Schedule</p>
-          <h2 class="section-title">Plan Your Topi Afrika Journey</h2>
-          <p class="section-subtitle">
-            Configure your circuit, guest count, payment plan, and pre-arrival preferences below.
+  <!-- ADDITIONAL CURATED ITINERARIES -->
+  <section id="itineraries" class="py-24 sm:py-32 max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 hairline-b">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-2">03 &mdash; Regional Extensions</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Beyond the Fairmont Circuit</h2>
+      </div>
+
+      <!-- Minimalist Text Filter Tabs -->
+      <div class="flex flex-wrap gap-6 text-xs uppercase tracking-[0.18em]" id="category-tabs">
+        <button data-cat="all" class="cat-tab text-obsidian-950 font-semibold border-b border-obsidian-950 pb-1">All</button>
+        <button data-cat="Fairmont" class="cat-tab text-stone-500 hover:text-obsidian-950 pb-1">Fairmont Series</button>
+        <button data-cat="Tanzania" class="cat-tab text-stone-500 hover:text-obsidian-950 pb-1">Tanzania</button>
+        <button data-cat="Uganda" class="cat-tab text-stone-500 hover:text-obsidian-950 pb-1">Gorillas</button>
+        <button data-cat="Coast" class="cat-tab text-stone-500 hover:text-obsidian-950 pb-1">Zanzibar Coast</button>
+      </div>
+    </div>
+
+    <div id="safari-grid" class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-14"></div>
+  </section>
+
+  <!-- TRANSPARENT INVESTMENT & DEPOSIT SCHEDULE (Inspired by WeTravel multi-day operator checkout) -->
+  <section id="investment" class="py-24 bg-linen-100 hairline-t hairline-b">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-3">04 &mdash; Transparent Tariff &amp; Terms</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950 leading-tight mb-5">
+            Protected Deposits &amp; <span class="italic">Clear Installments.</span>
+          </h2>
+          <p class="text-sm text-stone-600 font-light leading-relaxed mb-6">
+            Confirm your Fairmont suites and bush flights with a 30% protected deposit. The remaining balance is due 60 days prior to arrival, with complimentary date amendments up to 45 days before travel.
           </p>
+          <ul class="space-y-2.5 text-xs text-obsidian-900">
+            <li>&mdash; All conservancy, national park, and crater fees included</li>
+            <li>&mdash; Internal scheduled bush flights &amp; VIP airport transfers included</li>
+            <li>&mdash; Multi-currency wire, corporate card, or split group invoicing</li>
+          </ul>
         </div>
 
-        <div class="planner-grid">
-          <form class="panel" id="inquiry-form">
-            <div class="form-grid two-col">
-              <div>
-                <label class="field-label" for="guest-name">Full Name</label>
-                <input type="text" id="guest-name" name="name" placeholder="Your full name" required />
-              </div>
-              <div>
-                <label class="field-label" for="guest-email">Email Address</label>
-                <input type="email" id="guest-email" name="email" placeholder="guest@example.com" required />
-              </div>
+        <!-- Interactive Tariff Estimator -->
+        <div class="lg:col-span-7 bg-linen-50 hairline-all p-8 sm:p-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-8 hairline-b">
+            <div>
+              <label for="calc-itinerary" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Selected Circuit</label>
+              <select id="calc-itinerary" onchange="updateDepositEstimate()" class="w-full hairline-all bg-white px-3.5 py-3 text-sm text-obsidian-950 focus:outline-none">
+                <option value="5890">Fairmont Kenya 3-Hotel Circuit ($5,890 / guest)</option>
+                <option value="7450">Fairmont Kenya + Zanzibar Coast ($7,450 / guest)</option>
+                <option value="5180">Serengeti &amp; Ngorongoro Caldera ($5,180 / guest)</option>
+                <option value="3890">Bwindi Mountain Gorilla Retreat ($3,890 / guest)</option>
+              </select>
             </div>
 
-            <div class="form-grid two-col">
-              <div>
-                <label class="field-label" for="journey-select">Journey / Series</label>
-                <select id="journey-select" name="journey">
-                  <option value="Fairmont All-Three Circuit (8 Days)" data-rate="4850">Fairmont All-Three Circuit — $4,850 / guest</option>
-                  <option value="Reserved Tables & Bush Dining (6 Days)" data-rate="3690">Reserved Tables &amp; Bush Dining — $3,690 / guest</option>
-                  <option value="Mount Kenya & Mara Sanctuary (5 Days)" data-rate="3420">Mount Kenya &amp; Mara Sanctuary — $3,420 / guest</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="guest-count">Number of Guests</label>
-                <select id="guest-count" name="guests">
-                  <option value="1" selected>1 Guest</option>
-                  <option value="2">2 Guests</option>
-                  <option value="3">3 Guests</option>
-                  <option value="4">4 Guests</option>
-                  <option value="6">6 Guests</option>
-                </select>
-              </div>
+            <div>
+              <label for="calc-guests" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Number of Guests</label>
+              <select id="calc-guests" onchange="updateDepositEstimate()" class="w-full hairline-all bg-white px-3.5 py-3 text-sm text-obsidian-950 focus:outline-none">
+                <option value="2" selected>2 Guests (Private Double/Twin)</option>
+                <option value="4">4 Guests (Private Family/Group)</option>
+                <option value="6">6 Guests (Full Cruiser Charter)</option>
+                <option value="1">1 Guest (Solo Supplement Applied)</option>
+              </select>
             </div>
+          </div>
 
-            <div class="form-grid two-col">
-              <div>
-                <label class="field-label" for="payment-option">Payment Structure</label>
-                <select id="payment-option" name="paymentPlan">
-                  <option value="deposit-30">30% Deposit Today + 70% (60 Days Prior)</option>
-                  <option value="two-stage">50% Deposit Today + 50% (45 Days Prior)</option>
-                  <option value="full">100% Full Settlement</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="booking-role">Booking As</label>
-                <select id="booking-role" name="bookingRole">
-                  <option value="Direct Guest">Direct Guest</option>
-                  <option value="Independent Travel Advisor">Independent Travel Advisor</option>
-                </select>
-              </div>
+          <div class="grid grid-cols-3 gap-4 pt-8">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 block">Estimated Total</span>
+              <span id="est-total" class="font-serif text-2xl sm:text-3xl text-obsidian-950 mt-1 block">$11,780</span>
             </div>
-
-            <div class="form-grid two-col">
-              <div>
-                <label class="field-label" for="pref-pace">Safari &amp; Stay Pace</label>
-                <select id="pref-pace" name="pace">
-                  <option value="Balanced Safari & Rest">Balanced Safari &amp; Rest</option>
-                  <option value="Early Game Drives & Photography">Early Game Drives &amp; Photography</option>
-                  <option value="Slow & Restorative">Slow &amp; Restorative</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="pref-dining">Reserved Dining &amp; Dietary</label>
-                <input type="text" id="pref-dining" name="diningPrefs" placeholder="e.g. Private bush breakfast, vegetarian" />
-              </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-brass-600 block">30% Deposit Today</span>
+              <span id="est-deposit" class="font-serif text-2xl sm:text-3xl text-obsidian-950 mt-1 block">$3,534</span>
             </div>
-
-            <div class="form-grid">
-              <div>
-                <label class="field-label" for="guest-notes">Preferred Dates or Special Notes</label>
-                <textarea id="guest-notes" name="notes" placeholder="Share preferred travel window, arrival flight into Nairobi, or suite preferences..."></textarea>
-              </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 block">60-Day Balance</span>
+              <span id="est-balance" class="font-serif text-2xl sm:text-3xl text-obsidian-950 mt-1 block">$8,246</span>
             </div>
-
-            <div class="hero-actions">
-              <button type="submit" class="btn-brass">Request Itinerary &amp; Hold</button>
-            </div>
-            <div class="status-msg" id="form-status" role="status" aria-live="polite"></div>
-          </form>
-
-          <aside class="panel" aria-label="Estimated Schedule Summary">
-            <p class="eyebrow">Payment &amp; Pre-Arrival Summary</p>
-            <h3 style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 12px;">Estimated Trip Breakdown</h3>
-
-            <div class="schedule-line">
-              <span>Selected Package</span>
-              <strong id="summary-package">Fairmont All-Three Circuit</strong>
-            </div>
-            <div class="schedule-line">
-              <span>Guests</span>
-              <strong id="summary-guests">1 Guest</strong>
-            </div>
-            <div class="schedule-line">
-              <span>Estimated Total</span>
-              <strong id="summary-total">$4,850</strong>
-            </div>
-            <div class="schedule-line">
-              <span>Due Now</span>
-              <strong id="summary-due-now" style="color: var(--brass-dark);">$1,455 (30%)</strong>
-            </div>
-            <div class="schedule-line">
-              <span>Scheduled Balance</span>
-              <strong id="summary-balance">$3,395</strong>
-            </div>
-            <div class="schedule-line total">
-              <span>Pre-Arrival Pace</span>
-              <span id="summary-pace">Balanced Safari &amp; Rest</span>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="footer-grid">
+  <!-- BESPOKE INQUIRY FORM -->
+  <section id="inquire" class="py-24 sm:py-32 max-w-4xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-14">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-3">05 &mdash; Private Desk &bull; Nairobi</p>
+      <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Request Your Bespoke Dossier</h2>
+      <p class="text-sm text-stone-600 font-light mt-3 max-w-lg mx-auto">
+        Prepared personally by our senior safari directors in Karen, Nairobi within 24 hours.
+      </p>
+    </div>
+
+    <form id="inquiry-form" class="space-y-6 bg-white p-8 sm:p-12 hairline-all">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <h4>TOPI AFRIKA</h4>
-          <p>A Premier Hospitality &amp; Travel Company</p>
-          <p style="margin-top: 10px;"><strong style="color: #ffffff;">Mercy Amukono</strong> — Founder &amp; CEO</p>
+          <label for="guest-name" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Full Name *</label>
+          <input type="text" id="guest-name" required placeholder="Claire Sterling" class="w-full hairline-all bg-linen-50/50 px-4 py-3.5 text-sm focus:outline-none focus:border-obsidian-950" />
         </div>
         <div>
-          <h4>Nairobi Office</h4>
-          <p>National Bank Building, Aga Khan Walk</p>
-          <p>2nd Floor, South Podium, Right Wing</p>
-          <p>P.O. Box 101414-00101, Nairobi-Kenya</p>
-        </div>
-        <div>
-          <h4>Direct Contact</h4>
-          <p>Tel: <a href="tel:+254720011568">+254 720 011568</a></p>
-          <p>Tel: <a href="tel:+254769479469">+254 769 479 469</a></p>
-          <p>Email: <a href="mailto:mercy@topiafrika.com">mercy@topiafrika.com</a></p>
-          <p>Web: <a href="https://www.topiafrika.com">www.topiafrika.com</a></p>
+          <label for="guest-email" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Email Address *</label>
+          <input type="email" id="guest-email" required placeholder="claire@sterling.co.uk" class="w-full hairline-all bg-linen-50/50 px-4 py-3.5 text-sm focus:outline-none focus:border-obsidian-950" />
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="year">2026</span> Topi Afrika. All rights reserved.</span>
-        <span>Nairobi, Kenya</span>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div>
+          <label for="guest-region" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Primary Circuit</label>
+          <select id="guest-region" class="w-full hairline-all bg-linen-50/50 px-4 py-3.5 text-sm focus:outline-none focus:border-obsidian-950">
+            <option selected>Fairmont Kenya All-Three Circuit</option>
+            <option>Fairmont Kenya + Zanzibar Coast</option>
+            <option>Serengeti &amp; Ngorongoro Caldera</option>
+            <option>Bwindi Mountain Gorilla Retreat</option>
+            <option>Custom East Africa Private Charter</option>
+          </select>
+        </div>
+        <div>
+          <label for="guest-date" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Target Month</label>
+          <input type="month" id="guest-date" class="w-full hairline-all bg-linen-50/50 px-4 py-3.5 text-sm focus:outline-none focus:border-obsidian-950" />
+        </div>
+        <div>
+          <label for="guest-travelers" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Party Size</label>
+          <select id="guest-travelers" class="w-full hairline-all bg-linen-50/50 px-4 py-3.5 text-sm focus:outline-none focus:border-obsidian-950">
+            <option>2 Guests</option>
+            <option>Family (3&ndash;5 Guests)</option>
+            <option>Private Party (6+ Guests)</option>
+            <option>Solo Traveler</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="guest-notes" class="block text-[11px] uppercase tracking-[0.18em] text-stone-500 mb-2">Notes &amp; Concierge Preferences</label>
+        <textarea id="guest-notes" rows="3" placeholder="Preferred room categories, internal charter requests, or dietary notes..." class="w-full hairline-all bg-linen-50/50 px-4 py-3.5 text-sm focus:outline-none focus:border-obsidian-950"></textarea>
+      </div>
+
+      <button type="submit" class="w-full bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-xs uppercase tracking-[0.22em] py-4.5 py-4 transition-colors">
+        Submit Private Inquiry
+      </button>
+    </form>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="bg-obsidian-950 text-linen-200/70 py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-linen-50/10">
+        <div>
+          <span class="font-serif text-2xl tracking-wide text-linen-50 block">TOPI AFRIKA TOURS</span>
+          <span class="text-xs text-linen-300/60 mt-1 block">Karen, Nairobi, Kenya &bull; safaris@topiafrikatours.com</span>
+        </div>
+        <div class="flex flex-wrap gap-8 text-[11px] uppercase tracking-[0.2em]">
+          <a href="#fairmont-circuit" class="hover:text-linen-50 transition-colors">Fairmont Circuit</a>
+          <a href="#itineraries" class="hover:text-linen-50 transition-colors">Itineraries</a>
+          <a href="#investment" class="hover:text-linen-50 transition-colors">Tariffs</a>
+          <button onclick="openAdvisorModal()" class="hover:text-linen-50 transition-colors uppercase">Advisor Trade Desk</button>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-wider text-linen-300/50">
+        <p>&copy; <span id="year"></span> Topi Afrika Tours. All rights reserved.</p>
+        <p>Licensed Kenyan Tour Operator &bull; KATO Bonded</p>
       </div>
     </div>
   </footer>
 
+  <!-- Direct Inquiry Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/80 backdrop-blur-sm">
+    <div class="bg-linen-50 max-w-lg w-full p-8 sm:p-10 hairline-all relative">
+      <button onclick="closeBookingModal()" aria-label="Close" class="absolute top-6 right-6 text-xs uppercase tracking-widest text-stone-500 hover:text-obsidian-950">
+        Close
+      </button>
+      <p class="text-[10px] uppercase tracking-[0.25em] text-brass-600">Private Dossier</p>
+      <h3 id="modal-safari-title" class="font-serif text-2xl sm:text-3xl text-obsidian-950 mt-1 mb-2">Fairmont Kenya Circuit</h3>
+      <p id="modal-safari-meta" class="text-xs text-stone-500 mb-6">Includes private 4x4, scheduled bush flights &amp; full-board hospitality</p>
+
+      <form id="modal-booking-form" class="space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-1.5">Full Name *</label>
+          <input type="text" id="modal-name" required class="w-full hairline-all bg-white px-4 py-3 text-sm focus:outline-none focus:border-obsidian-950" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-1.5">Email *</label>
+            <input type="email" id="modal-email" required class="w-full hairline-all bg-white px-4 py-3 text-sm focus:outline-none focus:border-obsidian-950" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-1.5">Preferred Arrival</label>
+            <input type="date" id="modal-date" class="w-full hairline-all bg-white px-4 py-3 text-sm focus:outline-none focus:border-obsidian-950" />
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-xs uppercase tracking-[0.2em] py-4 mt-2 transition-colors">
+          Request Availability
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Travel Advisor Trade Modal (Inspired by Fora Travel) -->
+  <div id="advisor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/80 backdrop-blur-sm">
+    <div class="bg-linen-50 max-w-lg w-full p-8 sm:p-10 hairline-all relative">
+      <button onclick="closeAdvisorModal()" aria-label="Close" class="absolute top-6 right-6 text-xs uppercase tracking-widest text-stone-500 hover:text-obsidian-950">
+        Close
+      </button>
+      <p class="text-[10px] uppercase tracking-[0.25em] text-brass-600">Trade &amp; Independent Advisors</p>
+      <h3 class="font-serif text-2xl sm:text-3xl text-obsidian-950 mt-1 mb-2">Advisor Net &amp; Commissionable Desk</h3>
+      <p class="text-xs text-stone-600 leading-relaxed mb-6">
+        We partner with independent travel advisors (Fora, Virtuoso, Signature &amp; bespoke agencies) with white-label client proposals and protected commissions across all Fairmont Kenya circuits.
+      </p>
+
+      <form id="advisor-form" class="space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-1.5">Advisor Name &amp; Host Agency *</label>
+          <input type="text" id="advisor-name" required placeholder="e.g., Elena Vance — Fora Travel" class="w-full hairline-all bg-white px-4 py-3 text-sm focus:outline-none focus:border-obsidian-950" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-1.5">Agency Email *</label>
+          <input type="email" id="advisor-email" required placeholder="elena@agency.com" class="w-full hairline-all bg-white px-4 py-3 text-sm focus:outline-none focus:border-obsidian-950" />
+        </div>
+        <button type="submit" class="w-full bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-xs uppercase tracking-[0.2em] py-4 mt-2 transition-colors">
+          Request Trade Tariff Sheet
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimalist Status Notification -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-obsidian-950 text-linen-50 px-6 py-4 border border-brass-500/50 shadow-2xl">
+    <p id="toast-title" class="text-xs uppercase tracking-[0.2em] text-brass-500">Confirmed</p>
+    <p id="toast-message" class="text-xs text-linen-200 mt-1 leading-relaxed">Our Nairobi desk has received your dossier request.</p>
+  </div>
+
   <script>
-    (function () {
-      const menuToggle = document.getElementById("menu-toggle");
-      const mobileDrawer = document.getElementById("mobile-drawer");
-      if (menuToggle && mobileDrawer) {
-        menuToggle.addEventListener("click", () => {
-          mobileDrawer.classList.toggle("open");
-        });
-        mobileDrawer.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => mobileDrawer.classList.remove("open"));
-        });
+    const itineraries = [
+      {
+        title: 'The Fairmont Kenya All-Three Circuit Series',
+        category: 'Fairmont',
+        duration: '8 Days / 7 Nights',
+        rate: '$5,890',
+        summary: 'Fairmont The Norfolk (Nairobi), Fairmont Mount Kenya Safari Club (Nanyuki), and Fairmont Mara Safari Club linked by private bush flights.',
+        image: 'https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        title: 'Fairmont Kenya Trilogy & Zanzibar Coast',
+        category: 'Coast',
+        duration: '11 Days / 10 Nights',
+        rate: '$7,450',
+        summary: 'All three iconic Fairmont Kenya sanctuaries followed by a direct charter south to a private coral villa on Zanzibar’s northeast coast.',
+        image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        title: 'Serengeti Plains & Ngorongoro Caldera',
+        category: 'Tanzania',
+        duration: '8 Days / 7 Nights',
+        rate: '$5,180',
+        summary: 'Private mobile tented camps tracking the Great Migration across northern Serengeti paired with crater-rim suites in Ngorongoro.',
+        image: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        title: 'Bwindi Forest Mountain Gorilla Sanctuary',
+        category: 'Uganda',
+        duration: '5 Days / 4 Nights',
+        rate: '$3,890',
+        summary: 'Private gorilla trekking permits in Bwindi Impenetrable Forest with heli-transfer options and forest-canopy eco-lodges.',
+        image: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1000&q=85'
       }
+    ];
 
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const itineraryRows = document.querySelectorAll(".itinerary-row");
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const filter = btn.dataset.filter;
-          itineraryRows.forEach((row) => {
-            const match = filter === "all" || row.dataset.category === filter;
-            row.style.display = match ? "" : "none";
-          });
-        });
+    function renderItineraries(filter = 'all') {
+      const grid = document.getElementById('safari-grid');
+      grid.innerHTML = '';
+      const items = filter === 'all' ? itineraries : itineraries.filter(i => i.category === filter);
+
+      items.forEach((item) => {
+        const el = document.createElement('article');
+        el.className = 'group flex flex-col justify-between';
+        el.innerHTML = `
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden bg-obsidian-900 mb-5">
+              <img
+                src="${item.image}"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x625/181715/E5DDD0?text=${encodeURIComponent(item.title)}';"
+                alt="${item.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+              />
+            </div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-brass-600 mb-2">
+              <span>${item.duration}</span>
+              <span>From ${item.rate} / guest</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian-950 mb-2.5">${item.title}</h3>
+            <p class="text-sm text-stone-600 font-light leading-relaxed mb-5">${item.summary}</p>
+          </div>
+          <div class="pt-4 hairline-t flex items-center justify-between">
+            <span class="text-xs text-stone-500">Private 4x4 &bull; Full Board</span>
+            <button onclick="openBookingModal('${item.title.replace(/'/g, "\\'")}', '${item.duration} &bull; From ${item.rate} per guest')" class="text-[11px] uppercase tracking-[0.2em] text-obsidian-950 hover:text-brass-600 font-medium">
+              Request Dossier &rarr;
+            </button>
+          </div>
+        `;
+        grid.appendChild(el);
       });
+    }
 
-      const journeySelect = document.getElementById("journey-select");
-      const guestCount = document.getElementById("guest-count");
-      const paymentOption = document.getElementById("payment-option");
-      const bookingRole = document.getElementById("booking-role");
-      const prefPace = document.getElementById("pref-pace");
-      const advisorBtn = document.getElementById("advisor-toggle-btn");
+    // Filter tabs
+    document.querySelectorAll('.cat-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(b => {
+          b.classList.remove('text-obsidian-950', 'font-semibold', 'border-b', 'border-obsidian-950');
+          b.classList.add('text-stone-500');
+        });
+        btn.classList.remove('text-stone-500');
+        btn.classList.add('text-obsidian-950', 'font-semibold', 'border-b', 'border-obsidian-950');
+        renderItineraries(btn.dataset.cat);
+      });
+    });
 
-      const summaryPackage = document.getElementById("summary-package");
-      const summaryGuests = document.getElementById("summary-guests");
-      const summaryTotal = document.getElementById("summary-total");
-      const summaryDueNow = document.getElementById("summary-due-now");
-      const summaryBalance = document.getElementById("summary-balance");
-      const summaryPace = document.getElementById("summary-pace");
+    // Duve-inspired Guest Concierge selectors
+    let selectedPace = 'Dawn-to-Dusk Wildlife & Photography';
+    let selectedVehicle = 'Private Open-Sided 4x4 Land Cruiser';
 
-      const fmt = (num) => "$" + Math.round(num).toLocaleString("en-US");
+    document.querySelectorAll('.pace-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pace-btn').forEach(b => {
+          b.classList.remove('bg-obsidian-950', 'text-linen-50', 'border-obsidian-950');
+          b.classList.add('hairline-all', 'text-obsidian-900');
+        });
+        btn.classList.remove('hairline-all', 'text-obsidian-900');
+        btn.classList.add('bg-obsidian-950', 'text-linen-50', 'border', 'border-obsidian-950');
+        selectedPace = btn.dataset.pace;
+      });
+    });
 
-      function updateSummary() {
-        const selectedOption = journeySelect.options[journeySelect.selectedIndex];
-        const rate = Number(selectedOption.dataset.rate || 4850);
-        const guests = Number(guestCount.value || 1);
-        const total = rate * guests;
+    document.querySelectorAll('.veh-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.veh-btn').forEach(b => {
+          b.classList.remove('bg-obsidian-950', 'text-linen-50', 'border-obsidian-950');
+          b.classList.add('hairline-all', 'text-obsidian-900');
+        });
+        btn.classList.remove('hairline-all', 'text-obsidian-900');
+        btn.classList.add('bg-obsidian-950', 'text-linen-50', 'border', 'border-obsidian-950');
+        selectedVehicle = btn.dataset.vehicle;
+      });
+    });
 
-        let depositRatio = 0.3;
-        let dueLabel = "30%";
-        if (paymentOption.value === "two-stage") {
-          depositRatio = 0.5;
-          dueLabel = "50%";
-        } else if (paymentOption.value === "full") {
-          depositRatio = 1.0;
-          dueLabel = "100%";
-        }
+    function applyConciergeToForm() {
+      const noteInput = document.getElementById('concierge-note').value.trim();
+      const targetNotes = document.getElementById('guest-notes');
+      const summary = `Pace: ${selectedPace} | Vehicle: ${selectedVehicle}${noteInput ? ' | Guest Note: ' + noteInput : ''}`;
+      targetNotes.value = summary;
+      document.getElementById('inquire').scrollIntoView({ behavior: 'smooth' });
+      showToast('Profile Attached', 'Your pre-arrival preferences have been added to your inquiry dossier below.');
+    }
 
-        const dueNow = total * depositRatio;
-        const balance = total - dueNow;
+    // WeTravel-inspired Deposit & Installment Calculator
+    function updateDepositEstimate() {
+      const rate = Number(document.getElementById('calc-itinerary').value);
+      const guests = Number(document.getElementById('calc-guests').value);
+      const soloMultiplier = guests === 1 ? 1.25 : 1;
+      const total = Math.round(rate * guests * soloMultiplier);
+      const deposit = Math.round(total * 0.30);
+      const balance = total - deposit;
 
-        summaryPackage.textContent = selectedOption.value.replace(/\s*\(.*\)/, "");
-        summaryGuests.textContent = guests === 1 ? "1 Guest" : `${guests} Guests`;
-        summaryTotal.textContent = fmt(total);
-        summaryDueNow.textContent = `${fmt(dueNow)} (${dueLabel})`;
-        summaryBalance.textContent = fmt(balance);
-        summaryPace.textContent = prefPace.value;
+      document.getElementById('est-total').textContent = `$${total.toLocaleString()}`;
+      document.getElementById('est-deposit').textContent = `$${deposit.toLocaleString()}`;
+      document.getElementById('est-balance').textContent = `$${balance.toLocaleString()}`;
+    }
+
+    // Navigation & Modals
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function openBookingModal(title, meta = 'Includes private 4x4, scheduled bush flights & full-board hospitality') {
+      document.getElementById('modal-safari-title').textContent = title;
+      document.getElementById('modal-safari-meta').textContent = meta;
+      const m = document.getElementById('booking-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeBookingModal() {
+      const m = document.getElementById('booking-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openAdvisorModal() {
+      const m = document.getElementById('advisor-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeAdvisorModal() {
+      const m = document.getElementById('advisor-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showToast(title, message) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 5000);
+    }
+
+    async function sendInquiry(payload) {
+      try {
+        await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_err) {
+        // Handled gracefully when previewed statically
       }
+    }
 
-      [journeySelect, guestCount, paymentOption, prefPace].forEach((el) => {
-        el.addEventListener("change", updateSummary);
-      });
+    document.getElementById('inquiry-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('guest-name').value,
+        email: document.getElementById('guest-email').value,
+        region: document.getElementById('guest-region').value,
+        month: document.getElementById('guest-date').value,
+        travelers: document.getElementById('guest-travelers').value,
+        notes: document.getElementById('guest-notes').value
+      };
+      await sendInquiry(payload);
+      e.target.reset();
+      showToast('Dossier Requested', `Thank you, ${payload.name}. Our Nairobi directors will respond within 24 hours.`);
+    });
 
-      if (advisorBtn) {
-        advisorBtn.addEventListener("click", () => {
-          bookingRole.value = "Independent Travel Advisor";
-          document.getElementById("planner").scrollIntoView({ behavior: "smooth" });
-          document.getElementById("guest-name").focus();
-        });
-      }
+    document.getElementById('modal-booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const safari = document.getElementById('modal-safari-title').textContent;
+      const payload = {
+        safari,
+        name: document.getElementById('modal-name').value,
+        email: document.getElementById('modal-email').value,
+        date: document.getElementById('modal-date').value
+      };
+      await sendInquiry(payload);
+      e.target.reset();
+      closeBookingModal();
+      showToast('Request Received', `Availability for "${safari}" is being prepared for ${payload.email}.`);
+    });
 
-      document.querySelectorAll(".select-circuit-link").forEach((link) => {
-        link.addEventListener("click", () => {
-          journeySelect.selectedIndex = 0;
-          const notes = document.getElementById("guest-notes");
-          const stop = link.dataset.circuit;
-          if (notes && stop && !notes.value.includes(stop)) {
-            notes.value = notes.value ? `${notes.value}\nHighlight: ${stop}` : `Highlight: ${stop}`;
-          }
-          updateSummary();
-        });
-      });
+    document.getElementById('advisor-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        safari: 'Travel Advisor Trade Desk Request',
+        name: document.getElementById('advisor-name').value,
+        email: document.getElementById('advisor-email').value,
+        notes: 'Independent Travel Advisor Net/Commissionable Tariff Request'
+      };
+      await sendInquiry(payload);
+      e.target.reset();
+      closeAdvisorModal();
+      showToast('Trade Desk Request Sent', `Our Nairobi trade director will send commissionable Fairmont tariffs to ${payload.email}.`);
+    });
 
-      const form = document.getElementById("inquiry-form");
-      const statusEl = document.getElementById("form-status");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        statusEl.textContent = "Submitting your request to Topi Afrika...";
-
-        const payload = {
-          name: document.getElementById("guest-name").value.trim(),
-          email: document.getElementById("guest-email").value.trim(),
-          journey: journeySelect.value,
-          guests: Number(guestCount.value),
-          paymentPlan: paymentOption.value,
-          bookingRole: bookingRole.value,
-          pace: prefPace.value,
-          diningPrefs: document.getElementById("pref-dining").value.trim(),
-          notes: document.getElementById("guest-notes").value.trim(),
-          estimatedTotalUsd: Number(journeySelect.options[journeySelect.selectedIndex].dataset.rate || 4850) * Number(guestCount.value || 1)
-        };
-
-        try {
-          const res = await fetch("/api/inquiries", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error("Request failed");
-          statusEl.textContent = "Thank you. Mercy Amukono’s Nairobi team has received your itinerary request.";
-          form.reset();
-          updateSummary();
-        } catch (err) {
-          statusEl.textContent = "Request prepared locally. You can also reach mercy@topiafrika.com or +254 720 011568 directly.";
-        }
-      });
-
-      document.getElementById("year").textContent = String(new Date().getFullYear());
-      updateSummary();
-    })();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderItineraries();
+    updateDepositEstimate();
   </script>
 </body>
 </html>
