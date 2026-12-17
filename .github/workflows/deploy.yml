@@ -1,15 +1,36 @@
-FROM node:22-slim
+name: Deploy to Cloud Run
 
-ENV NODE_ENV=production
-WORKDIR /app
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
-COPY package*.json ./
-RUN npm install --omit=dev --no-audit --no-fund
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
 
-COPY --chown=node:node src ./src
-COPY --chown=node:node public ./public
-USER node
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-ENV PORT=8080
-EXPOSE 8080
-CMD ["npm", "start"]
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: topi-afrika-tours-sa@project-7414d077-67ee-4d6f-8aa.iam.gserviceaccount.com
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy topi-afrika-tours \
+            --source . \
+            --region us-central1 \
+            --project project-7414d077-67ee-4d6f-8aa \
+            --service-account topi-afrika-tours-sa@project-7414d077-67ee-4d6f-8aa.iam.gserviceaccount.com \
+            --allow-unauthenticated
