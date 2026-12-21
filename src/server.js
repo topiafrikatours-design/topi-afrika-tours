@@ -2,15 +2,16 @@ const express = require('express');
 const path = require('path');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
+const { google } = require('googleapis');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+const GOOGLE_SHEET_ID = process.env.GOOGLE_SHEET_ID;
+const GOOGLE_SHEET_RANGE = process.env.GOOGLE_SHEET_RANGE || 'Sheet1!A:G';
 
-// Trust Cloud Run's reverse proxy so rate limiting reads the real client IP
 app.set('trust proxy', 1);
 
-// 1. Security Headers (Helmet)
-// Content Security Policy is tuned to allow your Tailwind CDN, Google Fonts, and Unsplash images
+// Security headers via Helmet (configured for Tailwind CDN, Google Fonts, and Unsplash images)
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -33,13 +34,13 @@ app.use(
   })
 );
 
-// 2. Limit request body size to prevent payload crash attacks
+// Limit JSON request body size to prevent payload abuse
 app.use(express.json({ limit: '10kb' }));
 
-// 3. Rate Limiting for API routes (protects against spam & bots)
+// Rate limiter for inquiry submissions (max 10 per 15 minutes per IP)
 const inquiryLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // Max 10 inquiry submissions per IP per 15 minutes
+  windowMs: 15 * 60 * 1000,
+  max: 10,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -48,10 +49,41 @@ const inquiryLimiter = rateLimit({
   }
 });
 
-// Helper: sanitize and trim incoming strings safely
+// Helper: sanitize plain text inputs and enforce max length
 function cleanText(value, maxLength = 500) {
   if (typeof value !== 'string') return '';
   return value.trim().replace(/[<>]/g, '').slice(0, maxLength);
+}
+
+// Helper: append a validated inquiry row to Google Sheets using Application Default Credentials
+async function appendInquiryToSheet(inquiry) {
+  if (!GOOGLE_SHEET_ID) {
+    console.warn('GOOGLE_SHEET_ID not set; skipping Google Sheets append.');
+    return;
+  }
+
+  const auth = new google.auth.GoogleAuth({
+    scopes: ['https://www.googleapis.com/auth/spreadsheets']
+  });
+
+  const sheets = google.sheets({ version: 'v4', auth });
+
+  await sheets.spreadsheets.values.append({
+    spreadsheetId: GOOGLE_SHEET_ID,
+    range: GOOGLE_SHEET_RANGE,
+    valueInputOption: 'USER_ENTERED',
+    requestBody: {
+      values: [[
+        inquiry.receivedAt,
+        inquiry.name,
+        inquiry.email,
+        inquiry.region,
+        inquiry.month,
+        inquiry.travelers,
+        inquiry.notes
+      ]]
+    }
+  });
 }
 
 // Helper: basic email format check
@@ -79,7 +111,7 @@ app.get('/api/info', (req, res) => {
 });
 
 // Protected & validated inquiry submission endpoint
-app.post('/api/inquiries', inquiryLimiter, (req, res) => {
+app.post('/api/inquiries', inquiryLimiter, async (req, res) => {
   try {
     const name = cleanText(req.body.name, 120);
     const email = cleanText(req.body.email, 160);
@@ -106,6 +138,9 @@ app.post('/api/inquiries', inquiryLimiter, (req, res) => {
     };
 
     console.log('Validated Inquiry Received:', JSON.stringify(inquiryRecord));
+
+    // Save to Google Sheets (if configured)
+    await appendInquiryToSheet(inquiryRecord);
 
     return res.status(200).json({
       status: 'ok',
