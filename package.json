@@ -1,16 +1,18 @@
 {
   "name": "topi-afrika-tours",
   "version": "1.0.0",
-  "description": "Topi Afrika — Premier Hospitality & Travel Company",
+  "description": "Topi Afrika Tours website and hardened API server",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js"
   },
-  "engines": {
-    "node": ">=20.0.0"
-  },
   "dependencies": {
     "express": "^4.21.2",
-    "googleapis": "^144.0.0"
+    "express-rate-limit": "^7.4.1",
+    "googleapis": "^144.0.0",
+    "helmet": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
