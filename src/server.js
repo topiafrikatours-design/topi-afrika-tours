@@ -3,11 +3,14 @@ const path = require('path');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { google } = require('googleapis');
+const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 const GOOGLE_SHEET_ID = process.env.GOOGLE_SHEET_ID;
 const GOOGLE_SHEET_RANGE = process.env.GOOGLE_SHEET_RANGE || 'Sheet1!A:G';
+const ALERT_EMAIL = process.env.ALERT_EMAIL || 'topiafrikatours@gmail.com';
+const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
 
 app.set('trust proxy', 1);
 
@@ -86,12 +89,49 @@ async function appendInquiryToSheet(inquiry) {
   });
 }
 
+// Helper: send an instant email alert via Gmail SMTP (using an App Password)
+async function sendInquiryEmail(inquiry) {
+  if (!GMAIL_APP_PASSWORD) {
+    console.warn('GMAIL_APP_PASSWORD not set; skipping email alert.');
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: ALERT_EMAIL,
+      pass: GMAIL_APP_PASSWORD
+    }
+  });
+
+  const subject = `New Safari Inquiry: ${inquiry.name} (${inquiry.region || 'General'})`;
+  const text = [
+    'You have received a new inquiry on Topi Afrika Tours:',
+    '',
+    `Name: ${inquiry.name}`,
+    `Email: ${inquiry.email}`,
+    `Circuit / Safari: ${inquiry.region || 'Not specified'}`,
+    `Target Month: ${inquiry.month || 'Not specified'}`,
+    `Party Size: ${inquiry.travelers || 'Not specified'}`,
+    `Notes: ${inquiry.notes || 'None'}`,
+    `Received At: ${inquiry.receivedAt}`
+  ].join('\n');
+
+  await transporter.sendMail({
+    from: `"Topi Afrika Tours Website" <${ALERT_EMAIL}>`,
+    to: ALERT_EMAIL,
+    replyTo: inquiry.email,
+    subject,
+    text
+  });
+}
+
 // Helper: basic email format check
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// 4. Serve static frontend files from /public
+// Serve static frontend files from /public
 const publicDir = path.join(__dirname, '..', 'public');
 app.use(express.static(publicDir));
 
@@ -141,6 +181,13 @@ app.post('/api/inquiries', inquiryLimiter, async (req, res) => {
 
     // Save to Google Sheets (if configured)
     await appendInquiryToSheet(inquiryRecord);
+
+    // Send instant email alert (don't fail the whole request if email alone fails)
+    try {
+      await sendInquiryEmail(inquiryRecord);
+    } catch (emailErr) {
+      console.error('Failed to send email alert:', emailErr.message);
+    }
 
     return res.status(200).json({
       status: 'ok',
