@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Topi Afrika Tours" />
   <meta name="theme-color" content="#1C2B22" />
 
-  <!-- Editorial Fonts -->
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -52,7 +52,7 @@
 </head>
 <body class="bg-safari-ivory text-safari-ink font-sans antialiased selection:bg-safari-gold/25">
 
-  <!-- SUBTLE NAVIGATION -->
+  <!-- NAVIGATION -->
   <header class="sticky top-0 z-40 bg-safari-ivory/95 backdrop-blur-md border-b border-safari-stone/80">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3.5 group">
@@ -67,10 +67,10 @@
 
       <nav class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] font-medium text-safari-ink/75">
         <a href="#fairmont-circuit" class="hover:text-safari-forest transition">Fairmont Circuit</a>
-        <a href="#wildlife-gallery" class="hover:text-safari-forest transition">Wildlife</a>
+        <a href="#wildlife-gallery" class="hover:text-safari-forest transition">Gallery</a>
         <a href="#fleet" class="hover:text-safari-forest transition">4x4 Fleet</a>
         <a href="#transfers" class="hover:text-safari-forest transition">Transfers</a>
-        <a href="#hotels" class="hover:text-safari-forest transition">Lodges &amp; Hotels</a>
+        <a href="#hotels" class="hover:text-safari-forest transition">Hotels &amp; Lodges</a>
         <a href="#directory" class="hover:text-safari-forest transition">Index</a>
       </nav>
 
@@ -88,7 +88,7 @@
 
     <div id="mobileMenu" class="hidden lg:hidden bg-safari-ivory border-t border-safari-stone px-6 py-5 space-y-3">
       <a href="#fairmont-circuit" class="block text-xs uppercase tracking-[0.2em] text-safari-forest py-1">Fairmont Circuit</a>
-      <a href="#wildlife-gallery" class="block text-xs uppercase tracking-[0.2em] text-safari-forest py-1">Wildlife Gallery</a>
+      <a href="#wildlife-gallery" class="block text-xs uppercase tracking-[0.2em] text-safari-forest py-1">Gallery</a>
       <a href="#fleet" class="block text-xs uppercase tracking-[0.2em] text-safari-forest py-1">4x4 Safari Fleet</a>
       <a href="#transfers" class="block text-xs uppercase tracking-[0.2em] text-safari-forest py-1">Airport Transfers</a>
       <a href="#hotels" class="block text-xs uppercase tracking-[0.2em] text-safari-forest py-1">Lodges &amp; Hotels</a>
@@ -97,15 +97,10 @@
     </div>
   </header>
 
-  <!-- EDITORIAL HERO WITH PHOTOGRAPHY -->
+  <!-- HERO -->
   <section id="top" class="relative bg-safari-forest text-safari-ivory overflow-hidden">
-    <img
-      src="/images/hero-savanna.jpg"
-      data-fallback="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=80"
-      alt="Golden hour across the Kenyan savanna"
-      class="w-full h-[540px] lg:h-[640px] object-cover opacity-45"
-    />
-    <div class="absolute inset-0 bg-gradient-to-t from-safari-dark via-safari-forest/55 to-safari-forest/70 flex items-center">
+    <img id="heroImg" alt="Topi Afrika Tours Kenyan Savanna" class="w-full h-[540px] lg:h-[650px] object-cover opacity-50 transition-opacity duration-700" src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=80" />
+    <div class="absolute inset-0 bg-gradient-to-t from-safari-dark via-safari-forest/55 to-safari-forest/65 flex items-center">
       <div class="max-w-5xl mx-auto px-6 lg:px-10 text-center">
         <p class="text-[11px] uppercase tracking-[0.35em] text-safari-goldLight mb-5">
           Nairobi &bull; Mount Kenya &bull; Maasai Mara
@@ -129,7 +124,7 @@
     </div>
   </section>
 
-  <!-- FLAGSHIP SIGNATURE JOURNEY (MATCHING ATTACHED THEME) -->
+  <!-- SIGNATURE JOURNEY -->
   <section id="fairmont-circuit" class="py-24 lg:py-28 bg-safari-ivory">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="text-center max-w-3xl mx-auto mb-16">
@@ -144,12 +139,7 @@
       <div class="grid md:grid-cols-3 gap-8">
         <article class="group bg-white border border-safari-stone/80">
           <div class="aspect-[4/3] overflow-hidden relative bg-safari-sand">
-            <img
-              src="/images/norfolk.jpg"
-              data-fallback="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
-              alt="Fairmont The Norfolk Nairobi"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-            />
+            <img id="imgNorfolk" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="Fairmont The Norfolk Nairobi" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <span class="absolute top-4 left-4 bg-safari-ivory/95 text-safari-forest text-[10px] uppercase tracking-[0.22em] px-3 py-1">Chapter I &bull; Nairobi</span>
           </div>
           <div class="p-6">
@@ -166,12 +156,7 @@
 
         <article class="group bg-white border border-safari-stone/80">
           <div class="aspect-[4/3] overflow-hidden relative bg-safari-sand">
-            <img
-              src="/images/mount-kenya.jpg"
-              data-fallback="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80"
-              alt="Fairmont Mount Kenya Safari Club"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-            />
+            <img id="imgMountKenya" src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80" alt="Fairmont Mount Kenya Safari Club" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <span class="absolute top-4 left-4 bg-safari-ivory/95 text-safari-forest text-[10px] uppercase tracking-[0.22em] px-3 py-1">Chapter II &bull; Mount Kenya</span>
           </div>
           <div class="p-6">
@@ -188,12 +173,7 @@
 
         <article class="group bg-white border border-safari-stone/80">
           <div class="aspect-[4/3] overflow-hidden relative bg-safari-sand">
-            <img
-              src="/images/mara-safari-club.jpg"
-              data-fallback="https://images.unsplash.com/photo-1534177616072-ef7dc1204f8d?auto=format&fit=crop&w=1200&q=80"
-              alt="Fairmont Mara Safari Club"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-            />
+            <img id="imgMaraClub" src="https://images.unsplash.com/photo-1534177616072-ef7dc1204f8d?auto=format&fit=crop&w=1200&q=80" alt="Fairmont Mara Safari Club" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             <span class="absolute top-4 left-4 bg-safari-ivory/95 text-safari-forest text-[10px] uppercase tracking-[0.22em] px-3 py-1">Chapter III &bull; Maasai Mara</span>
           </div>
           <div class="p-6">
@@ -211,7 +191,7 @@
     </div>
   </section>
 
-  <!-- LINKS & INDEX DIRECTORY (RIGHT AFTER CIRCUIT / INDEX) -->
+  <!-- COMPLETE INDEX / QUICK LINKS -->
   <section id="directory" class="py-12 bg-safari-sand border-y border-safari-stone">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -223,60 +203,44 @@
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
         <a href="#fairmont-circuit" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">Fairmont All-Three</a>
-        <a href="#wildlife-gallery" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">Wildlife Gallery</a>
+        <a href="#wildlife-gallery" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">Photo Gallery</a>
         <a href="#fleet" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">4x4 Landcruisers</a>
-        <a href="#transfers" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">JKIA &amp; Wilson Transfers</a>
-        <a href="#hotels" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">Kenya Hotels &amp; Lodges</a>
-        <a href="https://wa.me/254769479469" target="_blank" rel="noopener" class="px-4 py-3 bg-safari-forest text-safari-ivory hover:bg-safari-dark transition">WhatsApp Concierge</a>
+        <a href="#transfers" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">JKIA &amp; Wilson</a>
+        <a href="#hotels" class="px-4 py-3 bg-safari-ivory border border-safari-stone hover:border-safari-gold transition">Kenya Hotels</a>
+        <a href="https://wa.me/254769479469" target="_blank" rel="noopener" class="px-4 py-3 bg-safari-forest text-safari-ivory hover:bg-safari-dark transition">WhatsApp Desk</a>
       </div>
     </div>
   </section>
 
-  <!-- WILDLIFE & GENERAL SAFARI PHOTOGRAPHY GALLERY -->
+  <!-- AUTO-LOADED GALLERY (USES ALL EXTRACTED PHOTOS FROM /api/images) -->
   <section id="wildlife-gallery" class="py-24 bg-safari-ivory">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <p class="text-[11px] uppercase tracking-[0.3em] text-safari-gold mb-3">Field Notes &amp; Photography</p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-medium text-safari-forest">Wildlife Across Kenya</h2>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-safari-gold mb-3">Field Archive &amp; Photography</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium text-safari-forest">Wildlife &amp; Safari Gallery</h2>
         <div class="w-12 h-px bg-safari-gold mx-auto my-5"></div>
-        <p class="text-sm text-safari-ink/70 font-light">Animal photography featured across our private safaris, conservancy drives, and custom itineraries.</p>
+        <p id="galleryCaption" class="text-sm text-safari-ink/70 font-light">Curated moments from across our Kenyan properties, conservancies, and private expeditions.</p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-lion.jpg" data-fallback="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=80" alt="Lion in Maasai Mara" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-elephants.jpg" data-fallback="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1000&q=80" alt="Elephants crossing East African plains" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-leopard.jpg" data-fallback="https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=1000&q=80" alt="Leopard resting in acacia shade" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-giraffes.jpg" data-fallback="https://images.unsplash.com/photo-1534567153574-2b12153a87d0?auto=format&fit=crop&w=1000&q=80" alt="Reticulated and Maasai giraffes" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-zebra.jpg" data-fallback="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=80" alt="Zebra herd on migration route" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-cheetah.jpg" data-fallback="https://images.unsplash.com/photo-1575550959106-5a7defe2886d?auto=format&fit=crop&w=1000&q=80" alt="Cheetah surveying the savanna" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-buffalo.jpg" data-fallback="https://images.unsplash.com/photo-1504173010664-36967ae429cc?auto=format&fit=crop&w=1000&q=80" alt="Cape buffalo at golden hour" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
-        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone">
-          <img src="/images/wildlife-rhino.jpg" data-fallback="https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?auto=format&fit=crop&w=1000&q=80" alt="Conservancy rhino conservation" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-        </figure>
+      <div id="dynamicGallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=80" alt="Lion" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1000&q=80" alt="Elephants" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=1000&q=80" alt="Leopard" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1534567153574-2b12153a87d0?auto=format&fit=crop&w=1000&q=80" alt="Giraffes" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=80" alt="Zebras" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1575550959106-5a7defe2886d?auto=format&fit=crop&w=1000&q=80" alt="Cheetah" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1504173010664-36967ae429cc?auto=format&fit=crop&w=1000&q=80" alt="Savanna Wildlife" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
+        <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone"><img src="https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?auto=format&fit=crop&w=1000&q=80" alt="Rhino Conservation" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, this.alt)"/></figure>
       </div>
     </div>
   </section>
 
-  <!-- 4x4 LANDCRUISER FLEET -->
+  <!-- 4x4 FLEET -->
   <section id="fleet" class="py-24 bg-safari-sand border-y border-safari-stone">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-        <img src="/images/landcruiser-1.jpg" data-fallback="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=80" alt="Safari 4x4 Landcruiser on game drive" class="w-full h-64 object-cover border border-safari-stone" />
-        <img src="/images/landcruiser-2.jpg" data-fallback="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1000&q=80" alt="Extended pop-up roof safari vehicle" class="w-full h-64 object-cover border border-safari-stone mt-8" />
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=80" alt="Safari 4x4 Landcruiser" class="w-full h-64 object-cover border border-safari-stone" />
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1000&q=80" alt="Extended Pop-Up Roof 4x4" class="w-full h-64 object-cover border border-safari-stone mt-8" />
       </div>
       <div class="lg:col-span-6">
         <p class="text-[11px] uppercase tracking-[0.3em] text-safari-gold mb-2">Private DMC Fleet</p>
@@ -292,7 +256,7 @@
     </div>
   </section>
 
-  <!-- AIRPORT TRANSFERS -->
+  <!-- TRANSFERS -->
   <section id="transfers" class="py-24 bg-safari-ivory">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-14">
@@ -303,7 +267,7 @@
 
       <div class="grid md:grid-cols-3 gap-6">
         <div class="bg-white border border-safari-stone overflow-hidden">
-          <img src="/images/transfer-jkia.jpg" data-fallback="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80" alt="JKIA Airport Transfers" class="w-full h-48 object-cover" />
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80" alt="JKIA Airport Transfers" class="w-full h-48 object-cover" />
           <div class="p-6">
             <h3 class="font-serif text-2xl text-safari-forest">JKIA &harr; Nairobi</h3>
             <p class="text-sm text-safari-ink/70 font-light mt-2">Flight-tracked arrivals and departures to Westlands, Karen, Gigiri, Kilimani, and Upper Hill.</p>
@@ -311,7 +275,7 @@
           </div>
         </div>
         <div class="bg-white border border-safari-stone overflow-hidden">
-          <img src="/images/transfer-wilson.jpg" data-fallback="https://images.unsplash.com/photo-1521727857535-28d20473ee9f?auto=format&fit=crop&w=1000&q=80" alt="Wilson Airport Connections" class="w-full h-48 object-cover" />
+          <img src="https://images.unsplash.com/photo-1521727857535-28d20473ee9f?auto=format&fit=crop&w=1000&q=80" alt="Wilson Airport Connections" class="w-full h-48 object-cover" />
           <div class="p-6">
             <h3 class="font-serif text-2xl text-safari-forest">JKIA &harr; Wilson Airport</h3>
             <p class="text-sm text-safari-ink/70 font-light mt-2">Seamless inter-airport links for bush flights to Maasai Mara, Samburu, Laikipia, and Diani.</p>
@@ -319,7 +283,7 @@
           </div>
         </div>
         <div class="bg-white border border-safari-stone overflow-hidden">
-          <img src="/images/transfer-road.jpg" data-fallback="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" alt="Upcountry Road Transfers" class="w-full h-48 object-cover" />
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" alt="Upcountry Road Transfers" class="w-full h-48 object-cover" />
           <div class="p-6">
             <h3 class="font-serif text-2xl text-safari-forest">Upcountry Chauffeur Links</h3>
             <p class="text-sm text-safari-ink/70 font-light mt-2">Private road transfers to Nanyuki, Naivasha, Nakuru, Amboseli, and conservancy gates.</p>
@@ -330,7 +294,7 @@
     </div>
   </section>
 
-  <!-- KENYA-WIDE HOTEL BOOKINGS -->
+  <!-- HOTELS & LODGES -->
   <section id="hotels" class="py-24 bg-safari-sand border-t border-safari-stone">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-14">
@@ -341,28 +305,28 @@
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="bg-safari-ivory border border-safari-stone overflow-hidden">
-          <img src="/images/hotel-nairobi.jpg" data-fallback="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80" alt="Nairobi Hotels" class="w-full h-44 object-cover" />
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80" alt="Nairobi Hotels" class="w-full h-44 object-cover" />
           <div class="p-5">
             <h3 class="font-serif text-xl text-safari-forest">Nairobi City</h3>
             <p class="text-xs text-safari-ink/70 font-light mt-1.5">Luxury city hotels, Karen sanctuaries, and airport layover stays.</p>
           </div>
         </div>
         <div class="bg-safari-ivory border border-safari-stone overflow-hidden">
-          <img src="/images/hotel-mara.jpg" data-fallback="https://images.unsplash.com/photo-1493246507139-91e8fad3d78e?auto=format&fit=crop&w=900&q=80" alt="Maasai Mara Camps" class="w-full h-44 object-cover" />
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad3d78e?auto=format&fit=crop&w=900&q=80" alt="Maasai Mara Camps" class="w-full h-44 object-cover" />
           <div class="p-5">
             <h3 class="font-serif text-xl text-safari-forest">Mara &amp; Conservancies</h3>
             <p class="text-xs text-safari-ink/70 font-light mt-1.5">Tented camps, private conservancies, and seasonal migration lodges.</p>
           </div>
         </div>
         <div class="bg-safari-ivory border border-safari-stone overflow-hidden">
-          <img src="/images/hotel-rift.jpg" data-fallback="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Rift Valley & Mount Kenya" class="w-full h-44 object-cover" />
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Rift Valley & Mount Kenya" class="w-full h-44 object-cover" />
           <div class="p-5">
             <h3 class="font-serif text-xl text-safari-forest">Highlands &amp; Rift</h3>
             <p class="text-xs text-safari-ink/70 font-light mt-1.5">Mount Kenya clubs, Lake Naivasha, Nakuru, and Samburu retreats.</p>
           </div>
         </div>
         <div class="bg-safari-ivory border border-safari-stone overflow-hidden">
-          <img src="/images/hotel-coast.jpg" data-fallback="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Kenya Coast Resorts" class="w-full h-44 object-cover" />
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Kenya Coast Resorts" class="w-full h-44 object-cover" />
           <div class="p-5">
             <h3 class="font-serif text-xl text-safari-forest">Kenya Coast</h3>
             <p class="text-xs text-safari-ink/70 font-light mt-1.5">Diani, Mombasa, Watamu, Malindi, and Lamu beach properties.</p>
@@ -458,7 +422,7 @@
         <ul class="space-y-2.5 text-xs font-light">
           <li><a href="#top" class="hover:text-white transition">Home</a></li>
           <li><a href="#fairmont-circuit" class="hover:text-white transition">Fairmont All-Three Circuit</a></li>
-          <li><a href="#wildlife-gallery" class="hover:text-white transition">Wildlife Gallery</a></li>
+          <li><a href="#wildlife-gallery" class="hover:text-white transition">Photo Gallery</a></li>
           <li><a href="#directory" class="hover:text-white transition">Site Index</a></li>
           <li><a href="#inquire" class="hover:text-white transition">Private Concierge</a></li>
         </ul>
@@ -502,6 +466,11 @@
     </div>
   </div>
 
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 items-center justify-center p-4">
+    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[88vh] object-contain border border-white/20" />
+  </div>
+
   <!-- FLOATING WHATSAPP CONCIERGE -->
   <a href="https://wa.me/254769479469?text=Hello%20Topi%20Afrika%20Tours%2C%20I%20would%20like%20to%20enquire%20about%20a%20private%20safari%20or%20Kenya%20ground%20service." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-full shadow-lg transition transform hover:scale-105">
     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -511,15 +480,6 @@
   </a>
 
   <script>
-    // Safe image fallback for local /images/* assets
-    document.querySelectorAll('img[data-fallback]').forEach((img) => {
-      img.addEventListener('error', () => {
-        if (img.dataset.fallback && img.src !== img.dataset.fallback) {
-          img.src = img.dataset.fallback;
-        }
-      }, { once: true });
-    });
-
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
@@ -564,6 +524,54 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // Auto-load every real photo extracted in public/images via /api/images
+    async function loadExtractedPhotos() {
+      try {
+        const res = await fetch('/api/images');
+        if (!res.ok) return;
+        const data = await res.json();
+        const imgs = data.images || [];
+        if (!imgs.length) return;
+
+        // Smart-match Fairmont cards by filename keywords
+        const norfolk = imgs.find(i => /norfolk|nairobi/i.test(i.name));
+        const mountKenya = imgs.find(i => /mount|kenya|club|nanyuki/i.test(i.name));
+        const mara = imgs.find(i => /mara|river|tent/i.test(i.name));
+        if (norfolk) document.getElementById('imgNorfolk').src = norfolk.url;
+        if (mountKenya) document.getElementById('imgMountKenya').src = mountKenya.url;
+        if (mara) document.getElementById('imgMaraClub').src = mara.url;
+
+        // Populate full gallery with all extracted images
+        const gallery = document.getElementById('dynamicGallery');
+        gallery.innerHTML = imgs.map(i => `
+          <figure class="aspect-[4/3] overflow-hidden bg-safari-sand border border-safari-stone group">
+            <img src="${i.url}" alt="${i.name.replace(/\.[^.]+$/, '')}" loading="lazy"
+                 onclick="openLightbox('${i.url}', '${i.name.replace(/'/g, '')}')"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" />
+          </figure>
+        `).join('');
+        document.getElementById('galleryCaption').textContent = `Showing ${imgs.length} curated photographs from our Topi Afrika archive.`;
+      } catch (e) {
+        // Fallback photos stay active if /api/images is not yet deployed
+      }
+    }
+    loadExtractedPhotos();
 
     const form = document.getElementById('inquiryForm');
     const statusEl = document.getElementById('formStatus');
