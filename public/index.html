@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Topi Afrika Tours | Private East African Safaris &amp; The Fairmont Kenya Circuit</title>
 
-  <!-- Inline SVG Favicon (eliminates /favicon.ico 404 error) -->
+  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230F0E0D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-weight='bold' fill='%23F3EFE8' letter-spacing='1'%3ETA%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230F0E0D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-weight='bold' fill='%23F3EFE8' letter-spacing='1'%3ETA%3C/text%3E%3C/svg%3E" />
 
@@ -21,14 +21,14 @@
   <meta property="og:site_name" content="Topi Afrika Tours" />
   <meta property="og:title" content="Topi Afrika Tours | The Fairmont Kenya All-Three Circuit" />
   <meta property="og:description" content="One continuous private journey uniting Kenya’s three landmark Fairmont sanctuaries—Nairobi, Mount Kenya, and the Maasai Mara." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:image" content="https://topi-afrika-tours-998630623944.us-central1.run.app/images/Wildlife/Cheetah%20Sighting%20(1).JPEG" />
   <meta property="og:url" content="https://topi-afrika-tours-998630623944.us-central1.run.app/" />
 
   <!-- Twitter / X Card Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Topi Afrika Tours | The Fairmont Kenya All-Three Circuit" />
   <meta name="twitter:description" content="Private East African safaris uniting Nairobi, Mount Kenya, and the Maasai Mara." />
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85" />
+  <meta name="twitter:image" content="https://topi-afrika-tours-998630623944.us-central1.run.app/images/Wildlife/Cheetah%20Sighting%20(1).JPEG" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,6 +66,11 @@
     .hero-fallback {
       background: radial-gradient(circle at 75% 30%, #24211D 0%, #0F0E0D 70%);
     }
+    .gallery-tab-active {
+      background-color: #0F0E0D;
+      color: #FAF8F4;
+      border-color: #0F0E0D;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
@@ -90,8 +95,9 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-9 text-[11px] uppercase tracking-[0.2em] text-obsidian-800/75">
+      <nav class="hidden md:flex items-center gap-8 text-[11px] uppercase tracking-[0.2em] text-obsidian-800/75">
         <a href="#fairmont-circuit" class="hover:text-obsidian-950 transition">The Circuit</a>
+        <a href="#gallery" class="hover:text-obsidian-950 transition">Gallery</a>
         <a href="#standard" class="hover:text-obsidian-950 transition">Standard</a>
         <a href="#reflections" class="hover:text-obsidian-950 transition">Reflections</a>
         <a href="#investment" class="hover:text-obsidian-950 transition">Investment</a>
@@ -109,13 +115,13 @@
 
   <main id="main-content">
 
-    <!-- 1. HERO SECTION (Zero text overlap, clean gradient fallback) -->
+    <!-- 1. HERO SECTION -->
     <section class="relative hero-fallback text-linen-50 overflow-hidden">
       <img
-        src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=85"
+        src="/images/Wildlife/Cheetah%20Sighting%20(1).JPEG"
         onerror="this.style.display='none';"
-        alt=""
-        class="absolute inset-0 w-full h-full object-cover opacity-50"
+        alt="Cheetah sighting on safari with Topi Afrika Tours"
+        class="absolute inset-0 w-full h-full object-cover opacity-55"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/55 to-obsidian-950/30"></div>
 
@@ -150,7 +156,7 @@
       </div>
     </section>
 
-    <!-- 2. COMPACT STATUS BAR (Live Nairobi Time, Season & Currency) -->
+    <!-- 2. COMPACT STATUS BAR -->
     <section aria-label="Live Desk Status and Currency" class="bg-linen-100 hairline-b no-print">
       <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em]">
         <div class="flex items-center gap-2.5 text-obsidian-950">
@@ -176,7 +182,7 @@
       </div>
     </section>
 
-    <!-- 3. THE THREE CHAPTERS (Symmetrical, clean cards) -->
+    <!-- 3. THE THREE CHAPTERS -->
     <section id="fairmont-circuit" class="py-24 max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 hairline-b">
         <div>
@@ -194,9 +200,9 @@
           <div>
             <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85"
+                src="/images/Norfolk%20Gardens.jpeg"
                 onerror="this.style.display='none';"
-                alt="Fairmont The Norfolk"
+                alt="Fairmont The Norfolk Gardens"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -223,9 +229,9 @@
           <div>
             <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=85"
+                src="/images/Rhino%20Sanctuary/Southern%20White%20Rhino(2).jpeg"
                 onerror="this.style.display='none';"
-                alt="Fairmont Mount Kenya Safari Club"
+                alt="Southern White Rhino at Ol Pejeta Conservancy near Mount Kenya Safari Club"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -252,9 +258,9 @@
           <div>
             <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=85"
+                src="/images/Tented%20Camp/MAR-%20Riverfront%20Tent%20Exterior.JPG"
                 onerror="this.style.display='none';"
-                alt="Fairmont Mara Safari Club"
+                alt="Fairmont Mara Safari Club Riverfront Tent"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -278,48 +284,69 @@
       </div>
     </section>
 
-    <!-- 4. THE STANDARD (4 Balanced Columns) -->
-    <section id="standard" class="py-24 bg-linen-100 hairline-t hairline-b">
+    <!-- 4. CURATED PROPERTY PHOTO GALLERY (Filterable + Lightbox) -->
+    <section id="gallery" class="py-24 bg-linen-100 hairline-t hairline-b">
       <div class="max-w-6xl mx-auto px-6">
-        <div class="pb-12 hairline-b">
-          <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-2">The Topi Afrika Standard</p>
-          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Precision in Every Detail</h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 hairline-b">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-2">Visual Journal</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Property Gallery</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filter gallery by property">
+            <button type="button" onclick="filterGallery('all', this)" class="gallery-tab gallery-tab-active px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-obsidian-950/20 transition">All</button>
+            <button type="button" onclick="filterGallery('norfolk', this)" class="gallery-tab px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">The Norfolk</button>
+            <button type="button" onclick="filterGallery('mtkenya', this)" class="gallery-tab px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Mount Kenya</button>
+            <button type="button" onclick="filterGallery('mara', this)" class="gallery-tab px-4 py-2 text-[10px] uppercase tracking-[0.2em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Mara Safari Club</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-12">
-          <div>
-            <p class="font-serif text-3xl text-brass-600 mb-3">01</p>
-            <h3 class="font-serif text-xl text-obsidian-950 mb-2">Private 4&times;4 Fleet</h3>
-            <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
-              Extended Land Cruisers (incl. KDT 699X) with pop-up roofs, power inverters, coolers, and window seats for every guest.
-            </p>
-          </div>
-          <div>
-            <p class="font-serif text-3xl text-brass-600 mb-3">02</p>
-            <h3 class="font-serif text-xl text-obsidian-950 mb-2">KPSGA Guides</h3>
-            <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
-              Silver &amp; Gold-certified naturalist guides specializing in big cat behavior, conservation, and wildlife photography.
-            </p>
-          </div>
-          <div>
-            <p class="font-serif text-3xl text-brass-600 mb-3">03</p>
-            <h3 class="font-serif text-xl text-obsidian-950 mb-2">Direct Coordination</h3>
-            <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
-              One continuous dossier across all three Fairmont properties and internal bush flights, managed directly from Nairobi.
-            </p>
-          </div>
-          <div>
-            <p class="font-serif text-3xl text-brass-600 mb-3">04</p>
-            <h3 class="font-serif text-xl text-obsidian-950 mb-2">24/7 Concierge</h3>
-            <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
-              Direct WhatsApp line to your senior trip director from tarmac meet-and-greet through your final flight home.
-            </p>
-          </div>
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
+          <!-- Populated cleanly via JS -->
         </div>
       </div>
     </section>
 
-    <!-- 5. GUEST REFLECTIONS (Minimal Dark Contrast Band) -->
+    <!-- 5. THE STANDARD -->
+    <section id="standard" class="py-24 max-w-6xl mx-auto px-6">
+      <div class="pb-12 hairline-b">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-2">The Topi Afrika Standard</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Precision in Every Detail</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-12">
+        <div>
+          <p class="font-serif text-3xl text-brass-600 mb-3">01</p>
+          <h3 class="font-serif text-xl text-obsidian-950 mb-2">Private 4&times;4 Fleet</h3>
+          <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
+            Extended Land Cruisers (incl. KDT 699X) with pop-up roofs, power inverters, coolers, and window seats for every guest.
+          </p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-brass-600 mb-3">02</p>
+          <h3 class="font-serif text-xl text-obsidian-950 mb-2">KPSGA Guides</h3>
+          <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
+            Silver &amp; Gold-certified naturalist guides specializing in big cat behavior, conservation, and wildlife photography.
+          </p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-brass-600 mb-3">03</p>
+          <h3 class="font-serif text-xl text-obsidian-950 mb-2">Direct Coordination</h3>
+          <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
+            One continuous dossier across all three Fairmont properties and internal bush flights, managed directly from Nairobi.
+          </p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-brass-600 mb-3">04</p>
+          <h3 class="font-serif text-xl text-obsidian-950 mb-2">24/7 Concierge</h3>
+          <p class="text-xs text-obsidian-800/70 font-light leading-relaxed">
+            Direct WhatsApp line to your senior trip director from tarmac meet-and-greet through your final flight home.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GUEST REFLECTIONS -->
     <section id="reflections" class="py-24 bg-obsidian-950 text-linen-50">
       <div class="max-w-6xl mx-auto px-6">
         <div class="pb-12 border-b border-linen-50/15">
@@ -361,7 +388,7 @@
       </div>
     </section>
 
-    <!-- 6. INVESTMENT & PAYMENT (Single clean summary box) -->
+    <!-- 7. INVESTMENT & PAYMENT -->
     <section id="investment" class="py-24 max-w-6xl mx-auto px-6">
       <div class="bg-linen-100 border border-obsidian-950/10 p-8 sm:p-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 hairline-b">
@@ -450,6 +477,18 @@
       <p>Fleet Unit: KDT 699X</p>
     </div>
   </footer>
+
+  <!-- LIGHTBOX MODAL (Full-screen photo viewer) -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[80] hidden items-center justify-center bg-obsidian-950/92 backdrop-blur-sm p-4 sm:p-8 no-print">
+    <button type="button" onclick="closeLightbox()" class="absolute top-6 right-6 text-linen-100 hover:text-brass-500 text-xs uppercase tracking-[0.22em]">
+      Close &times;
+    </button>
+    <div onclick="event.stopPropagation()" class="max-w-4xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto mx-auto object-contain shadow-2xl" />
+      <p id="lightbox-caption" class="font-serif text-xl text-linen-50 mt-4"></p>
+      <p id="lightbox-property" class="text-[10px] uppercase tracking-[0.24em] text-brass-500 mt-1"></p>
+    </div>
+  </div>
 
   <!-- INTERACTIVE DAY-BY-DAY ITINERARY DRAWER -->
   <div id="itinerary-drawer-backdrop" onclick="closeItineraryDrawer()" class="fixed inset-0 z-50 hidden bg-obsidian-950/60 backdrop-blur-sm no-print"></div>
@@ -542,7 +581,7 @@
     </div>
   </div>
 
-  <!-- FLOATING WHATSAPP CONCIERGE BUTTON (+254 769479469) -->
+  <!-- FLOATING WHATSAPP CONCIERGE BUTTON -->
   <a
     href="https://wa.me/254769479469?text=Hello%20Topi%20Afrika%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20The%20Fairmont%20Kenya%20Circuit."
     target="_blank"
@@ -558,6 +597,76 @@
 
   <script>
     document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Curated Real Photos for All Three Properties
+    const GALLERY_ITEMS = [
+      // Chapter I: Fairmont The Norfolk
+      { src: '/images/Norfolk%20Gardens.jpeg', property: 'norfolk', label: 'Fairmont The Norfolk', caption: 'Heritage Gardens' },
+      { src: '/images/Courtyard%20View%203.jpg', property: 'norfolk', label: 'Fairmont The Norfolk', caption: 'Courtyard Sanctuary' },
+      { src: '/images/Lobby%20Area.jpg', property: 'norfolk', label: 'Fairmont The Norfolk', caption: 'Arrival Lobby' },
+      // Chapter II: Mount Kenya Safari Club
+      { src: '/images/Rhino%20Sanctuary/Southern%20White%20Rhino(2).jpeg', property: 'mtkenya', label: 'Mount Kenya Safari Club', caption: 'Ol Pejeta White Rhino' },
+      { src: '/images/Poolside%20%26%20Spa/Poolside.jpg', property: 'mtkenya', label: 'Mount Kenya Safari Club', caption: 'Poolside & Spa' },
+      { src: '/images/Herb%20Garden%20Lunch/Herb%20Garden%20Lunch%20Table%20Setup.jpeg', property: 'mtkenya', label: 'Mount Kenya Safari Club', caption: 'Herb Garden Dining' },
+      // Chapter III: Fairmont Mara Safari Club
+      { src: '/images/Tented%20Camp/MAR-%20Riverfront%20Tent%20Exterior.JPG', property: 'mara', label: 'Mara Safari Club', caption: 'Riverfront Tent' },
+      { src: '/images/Bush%20Breakfast/Bush%20Breakfast.jpg', property: 'mara', label: 'Mara Safari Club', caption: 'Private Bush Breakfast' },
+      { src: '/images/Sundowner/Sundowner%20(1).JPEG', property: 'mara', label: 'Mara Safari Club', caption: 'Savannah Sundowner' },
+      { src: '/images/Wildlife/Cheetah%20Sighting%20(1).JPEG', property: 'mara', label: 'Mara Safari Club', caption: 'Cheetah Encounter' },
+      { src: '/images/Wildlife/Elephant%20Sighting%20(3).JPEG', property: 'mara', label: 'Mara Safari Club', caption: 'Mara Elephants' },
+      { src: '/images/Safari%20Cruiser/_BRM4572.jpeg', property: 'mara', label: 'Mara Safari Club', caption: 'Private 4x4 Land Cruiser' }
+    ];
+
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      const items = filter === 'all' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(i => i.property === filter);
+      grid.innerHTML = items.map(item => `
+        <button
+          type="button"
+          onclick="openLightbox('${item.src}', '${item.caption}', '${item.label}')"
+          class="group text-left bg-linen-50 border border-obsidian-950/8 overflow-hidden focus:outline-none focus:ring-2 focus:ring-brass-600"
+        >
+          <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
+            <img
+              src="${item.src}"
+              loading="lazy"
+              onerror="this.parentElement.parentElement.style.display='none';"
+              alt="${item.caption} — ${item.label}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div class="px-5 py-4">
+            <p class="text-[9px] uppercase tracking-[0.22em] text-brass-600">${item.label}</p>
+            <p class="font-serif text-lg text-obsidian-950 mt-0.5">${item.caption}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.gallery-tab').forEach(b => b.classList.remove('gallery-tab-active'));
+      if (btnEl) btnEl.classList.add('gallery-tab-active');
+      renderGallery(category);
+    }
+
+    function openLightbox(src, caption, label) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-property').textContent = label;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    renderGallery('all');
 
     function showToast(msg) {
       const el = document.getElementById('toast-banner');
