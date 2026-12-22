@@ -1,3 +1,4 @@
+const fs = require("fs");
 const express = require('express');
 const path = require('path');
 const helmet = require('helmet');
@@ -209,6 +210,27 @@ app.get('/', (req, res) => {
 
 // Fallback for unknown API routes
 app.use('/api', (req, res) => {
+
+app.get("/api/images", (req, res) => {
+const publicDir = path.join(__dirname, "../public");
+const imagesRoot = path.join(publicDir, "images");
+const allowed = /\.(jpe?g|png|webp|avif)$/i;
+const results = [];
+function walk(dir) {
+if (!fs.existsSync(dir)) return;
+for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  const full = path.join(dir, entry.name);
+  if (entry.isDirectory()) walk(full);
+  else if (allowed.test(entry.name)) {
+    const rel = path.relative(publicDir, full).split(path.sep).join("/");
+    results.push({ name: entry.name, url: "/" + rel.split("/").map(encodeURIComponent).join("/") });
+  }
+}
+}
+walk(imagesRoot);
+res.json({ count: results.length, images: results });
+});
+
   res.status(404).json({ status: 'error', message: 'API route not found.' });
 });
 
