@@ -421,7 +421,323 @@
     <p id="toast-title" class="text-xs uppercase tracking-[0.2em] text-brass-500">Confirmed</p>
     <p id="toast-message" class="text-xs text-linen-200 mt-1 leading-relaxed">Our Nairobi desk has received your dossier request.</p>
   </div>
+<!-- ... existing code ... -->
+      <!-- Stop III -->
+      <article class="flex flex-col justify-between group">
+        <div>
+          <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-900 mb-6">
+            <img
+              src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/0F0E0D/E5DDD0?text=Fairmont+Mara+Safari+Club';"
+              alt="Fairmont Mara Safari Club"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+            />
+            <span class="absolute top-4 left-4 bg-linen-50/95 text-obsidian-950 text-[10px] uppercase tracking-[0.22em] px-3 py-1.5">
+              Chapter III &bull; Maasai Mara
+            </span>
+          </div>
 
+          <p class="text-[11px] uppercase tracking-[0.22em] text-brass-600 mb-1.5">3 &ndash; 4 Nights &bull; Mara River</p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-obsidian-950 mb-3">Fairmont Mara Safari Club</h3>
+          <p class="text-sm text-stone-600 font-light leading-relaxed mb-5">
+            Fly directly from Nanyuki to Ngerende airstrip. Surrounded on three sides by the Mara River, enjoy private four-poster riverfront tents, off-road big cat tracking, and sundowners on Aitong Hills.
+          </p>
+        </div>
+
+        <div class="pt-4 hairline-t flex items-center justify-between gap-3">
+          <button onclick="openItineraryDrawer('mara')" class="text-[11px] uppercase tracking-[0.18em] text-brass-600 hover:text-obsidian-950 font-medium">
+            Day-by-Day Plan
+          </button>
+          <button onclick="openBookingModal('Chapter III: Fairmont Mara Safari Club')" class="text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium">
+            Select &rarr;
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHY TRAVEL WITH US (Editorial Trust & Credentials Strip) -->
+  <section id="why-us" class="py-20 bg-linen-100 hairline-t hairline-b">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-12 hairline-b">
+        <div class="lg:col-span-7">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-brass-600 mb-2">The Topi Afrika Standard</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-obsidian-950">
+            Why Discerning Travelers <span class="italic">Choose Our Desk</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <p class="text-sm text-stone-600 font-light leading-relaxed">
+            Operated directly from Karen, Nairobi with zero middlemen—combining heritage Kenyan hospitality with round-the-clock ground precision.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-12">
+        <div class="space-y-3">
+          <p class="font-serif text-3xl text-brass-600">01</p>
+          <h3 class="font-serif text-xl text-obsidian-950">Private 4x4 Cruiser Fleet</h3>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Custom extended Land Cruisers (including KDT 699X) equipped with pop-up roofs, inverter charging, fridge coolers, and guaranteed window seats.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-serif text-3xl text-brass-600">02</p>
+          <h3 class="font-serif text-xl text-obsidian-950">KPSGA Certified Guides</h3>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Dedicated Silver &amp; Gold-level naturalist guides with decades of big cat tracking, birding, and photographic positioning expertise.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-serif text-3xl text-brass-600">03</p>
+          <h3 class="font-serif text-xl text-obsidian-950">Direct Fairmont Access</h3>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            Seamless multi-property coordination across The Norfolk, Mount Kenya Safari Club, and Mara Safari Club under one continuous dossier.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-serif text-3xl text-brass-600">04</p>
+          <h3 class="font-serif text-xl text-obsidian-950">24/7 Nairobi Concierge</h3>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">
+            A direct WhatsApp line to your senior trip director from tarmac meet-and-greet through your final departure lounge transfer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUEST EXPERIENCE & CURATED ACCESS (Inspired by Duve & Dorsia) -->
+<!-- ... existing code ... -->
+    <div id="safari-grid" class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-14"></div>
+  </section>
+
+  <!-- GUEST TESTIMONIALS (Refined Editorial Quotes) -->
+  <section id="testimonials" class="py-24 bg-obsidian-950 text-linen-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-linen-50/15">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-brass-500 mb-2">Guest Reflections</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal">Field Notes from Recent Travelers</h2>
+        </div>
+        <p class="text-xs uppercase tracking-[0.2em] text-linen-300/70">Fairmont Kenya All-Three Circuit</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pt-14">
+        <blockquote class="flex flex-col justify-between p-8 border border-linen-50/15 bg-obsidian-900/40">
+          <p class="font-serif italic text-xl sm:text-2xl text-linen-100 leading-relaxed mb-8">
+            &ldquo;From tarmac welcome at JKIA to our final sundowner overlooking the Mara River, every transition felt effortless. Moving between all three Fairmont sanctuaries in one private flow was unforgettable.&rdquo;
+          </p>
+          <footer class="pt-4 border-t border-linen-50/10">
+            <p class="text-xs uppercase tracking-[0.2em] text-linen-50">Claire &amp; Arthur Bennett</p>
+            <p class="text-[11px] text-brass-500 mt-1">London, UK &bull; October 2026</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="flex flex-col justify-between p-8 border border-linen-50/15 bg-obsidian-900/40">
+          <p class="font-serif italic text-xl sm:text-2xl text-linen-100 leading-relaxed mb-8">
+            &ldquo;Our guide knew the Mara crossings down to the minute. Having a private Land Cruiser stocked with beanbags and cold drinks made every dawn game drive feel like a National Geographic expedition.&rdquo;
+          </p>
+          <footer class="pt-4 border-t border-linen-50/10">
+            <p class="text-xs uppercase tracking-[0.2em] text-linen-50">Dr. Marcus Lindholm</p>
+            <p class="text-[11px] text-brass-500 mt-1">Stockholm, Sweden &bull; August 2026</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="flex flex-col justify-between p-8 border border-linen-50/15 bg-obsidian-900/40">
+          <p class="font-serif italic text-xl sm:text-2xl text-linen-100 leading-relaxed mb-8">
+            &ldquo;Mount Kenya Safari Club with the children followed by big cats in the Mara was the finest family holiday we have ever taken. Topi Afrika anticipated every dietary and timing detail before we asked.&rdquo;
+          </p>
+          <footer class="pt-4 border-t border-linen-50/10">
+            <p class="text-xs uppercase tracking-[0.2em] text-linen-50">The Patel Family</p>
+            <p class="text-[11px] text-brass-500 mt-1">Chicago, USA &bull; July 2026</p>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENT INVESTMENT & DEPOSIT SCHEDULE (Inspired by WeTravel multi-day operator checkout) -->
+
+  <!-- LIVE NAIROBI TIME & SAFARI SEASON STRIP -->
+  <section aria-label="Live Nairobi Time and Season Guide" class="bg-linen-100 hairline-t hairline-b py-6">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-obsidian-950">
+          Nairobi Desk (EAT): <span id="nairobi-live-time" class="font-medium text-brass-600">--:--</span>
+        </p>
+      </div>
+      <p id="safari-season-label" class="text-[11px] uppercase tracking-[0.2em] text-stone-600">
+        Season Guide: Loading current East African window&hellip;
+      </p>
+      <div class="flex items-center gap-3">
+        <label for="currency-toggle" class="text-[10px] uppercase tracking-[0.2em] text-stone-500">Currency</label>
+        <select
+          id="currency-toggle"
+          onchange="updateCurrencyDisplay()"
+          class="bg-linen-50 border border-stone-300 text-obsidian-950 text-[11px] uppercase tracking-[0.16em] px-3 py-1.5 rounded focus:outline-none focus:border-brass-600"
+        >
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (&euro;)</option>
+          <option value="GBP">GBP (&pound;)</option>
+          <option value="KES">KES (KSh)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACTION BAR: DEPOSIT PAYMENT & PRINTABLE PDF DOSSIER -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+    <div class="text-xs text-stone-600 font-light">
+      Indicative Circuit Rate:
+      <span id="converted-total-rate" class="font-serif text-lg text-obsidian-950 ml-1">$6,850</span>
+      <span class="mx-2 text-stone-300">|</span>
+      30% Deposit to Hold Dates:
+      <span id="converted-deposit-rate" class="font-serif text-lg text-brass-600 ml-1">$2,055</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        onclick="window.print()"
+        class="px-5 py-2.5 border border-obsidian-950/25 text-obsidian-950 hover:border-obsidian-950 text-[11px] uppercase tracking-[0.2em] transition"
+      >
+        Download 2026/27 Dossier (PDF)
+      </button>
+      <a
+        id="pay-deposit-link"
+        href="https://wa.me/254769479469?text=Hello%20Topi%20Afrika%20Tours%2C%20please%20send%20me%20the%20secure%2030%25%20deposit%20payment%20link%20for%20the%20Fairmont%20Kenya%20Circuit."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-6 py-2.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.2em] transition"
+      >
+        Pay 30% Deposit &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Interactive Day-by-Day Itinerary Drawer -->
+  <div id="itinerary-drawer-backdrop" onclick="closeItineraryDrawer()" class="fixed inset-0 z-50 hidden bg-obsidian-950/60 backdrop-blur-sm"></div>
+  <aside id="itinerary-drawer" aria-label="Day-by-Day Itinerary" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-linen-50 text-obsidian-950 shadow-2xl transform translate-x-full transition-transform duration-300 overflow-y-auto p-8 flex flex-col justify-between">
+    <div>
+      <div class="flex items-start justify-between pb-6 hairline-b">
+        <div>
+          <p id="drawer-subtitle" class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-1">Chapter Preview</p>
+          <h3 id="drawer-title" class="font-serif text-2xl sm:text-3xl text-obsidian-950">Fairmont Circuit</h3>
+        </div>
+        <button onclick="closeItineraryDrawer()" aria-label="Close itinerary drawer" class="text-xs uppercase tracking-[0.2em] text-stone-500 hover:text-obsidian-950 px-2 py-1">
+          Close &times;
+        </button>
+      </div>
+      <div id="drawer-days" class="pt-6 space-y-6"></div>
+    </div>
+    <div class="pt-6 mt-8 hairline-t">
+      <button
+        id="drawer-select-btn"
+        type="button"
+        onclick="closeItineraryDrawer(); openBookingModal(document.getElementById('drawer-title').textContent);"
+        class="w-full py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.22em] transition"
+      >
+        Reserve This Chapter &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // Live Nairobi (EAT) clock and dynamic East African season guide
+    function updateNairobiClockAndSeason() {
+      try {
+        const now = new Date();
+        const timeStr = new Intl.DateTimeFormat('en-KE', {
+          timeZone: 'Africa/Nairobi',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(now);
+        const timeEl = document.getElementById('nairobi-live-time');
+        if (timeEl) timeEl.textContent = timeStr;
+
+        const month = now.getMonth(); // 0 = Jan, 11 = Dec
+        const seasonEl = document.getElementById('safari-season-label');
+        if (seasonEl) {
+          let label = 'Peak Dry Season • Classic Big Cat Viewing';
+          if (month >= 6 && month <= 9) label = 'Great Migration Window • Mara River Crossings';
+          else if (month === 10 || month === 11 || month <= 1) label = 'Emerald Season • Lush Landscapes & Migratory Birds';
+          else if (month === 2 || month === 3 || month === 4) label = 'Green Season • Dramatic Skies & Private Reserves';
+          seasonEl.textContent = 'Current Window: ' + label;
+        }
+      } catch (e) {
+        console.error('Clock update error:', e);
+      }
+    }
+    updateNairobiClockAndSeason();
+    setInterval(updateNairobiClockAndSeason, 30000);
+
+    // Multi-currency conversion for indicative circuit rates (Base USD)
+    const BASE_TOTAL_USD = 6850;
+    const BASE_DEPOSIT_USD = 2055;
+    const FX_RATES = {
+      USD: { symbol: '$', rate: 1 },
+      EUR: { symbol: '€', rate: 0.92 },
+      GBP: { symbol: '£', rate: 0.79 },
+      KES: { symbol: 'KSh ', rate: 129 }
+    };
+
+    function updateCurrencyDisplay() {
+      const sel = document.getElementById('currency-toggle');
+      const code = sel ? sel.value : 'USD';
+      const cfg = FX_RATES[code] || FX_RATES.USD;
+      const total = Math.round(BASE_TOTAL_USD * cfg.rate).toLocaleString();
+      const deposit = Math.round(BASE_DEPOSIT_USD * cfg.rate).toLocaleString();
+
+      const totalEl = document.getElementById('converted-total-rate');
+      const depEl = document.getElementById('converted-deposit-rate');
+      if (totalEl) totalEl.textContent = cfg.symbol + total;
+      if (depEl) depEl.textContent = cfg.symbol + deposit;
+
+      const payLink = document.getElementById('pay-deposit-link');
+      if (payLink) {
+        const msg = `Hello Topi Afrika Tours, please send me the secure 30% deposit payment link (${cfg.symbol}${deposit} ${code}) for the Fairmont Kenya Circuit.`;
+        payLink.href = 'https://wa.me/254769479469?text=' + encodeURIComponent(msg);
+      }
+    }
+
+    // Day-by-Day Itinerary Drawer data
+    const ITINERARY_DATA = {
+      mara: {
+        subtitle: 'Chapter III • 3 – 4 Nights • Maasai Mara',
+        title: 'Fairmont Mara Safari Club',
+        days: [
+          { day: 'Day 01', heading: 'Direct Flight to Ngerende Airstrip', text: 'Morning bush flight from Nanyuki directly to the Mara. Game drive en route to camp, lunch overlooking the river, and late-afternoon big cat tracking.' },
+          { day: 'Day 02', heading: 'Dawn Predator Drive & Aitong Sundowners', text: 'Early start with private Land Cruiser KDT 699X for golden-hour photography, hippo pool breakfast, and sunset cocktails overlooking the savannah.' },
+          { day: 'Day 03', heading: 'Full-Day Reserve Exploration', text: 'Optional hot-air balloon safari at sunrise followed by a private bush picnic under the acacias and evening fireside dining beside the Mara River.' },
+          { day: 'Day 04', heading: 'Farewell Drive & Wilson Airport Return', text: 'Final morning game drive, relaxed riverfront brunch, and direct flight back to Nairobi with VIP tarmac transfer to your onward international flight.' }
+        ]
+      }
+    };
+
+    function openItineraryDrawer(key) {
+      const data = ITINERARY_DATA[key];
+      if (!data) return;
+      document.getElementById('drawer-subtitle').textContent = data.subtitle;
+      document.getElementById('drawer-title').textContent = data.title;
+      document.getElementById('drawer-days').innerHTML = data.days.map(d => `
+        <div class="pb-5 hairline-b">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-brass-600 mb-1">${d.day}</p>
+          <h4 class="font-serif text-lg text-obsidian-950 mb-1.5">${d.heading}</h4>
+          <p class="text-xs text-stone-600 font-light leading-relaxed">${d.text}</p>
+        </div>
+      `).join('');
+      document.getElementById('itinerary-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('itinerary-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeItineraryDrawer() {
+      document.getElementById('itinerary-drawer-backdrop').classList.add('hidden');
+      document.getElementById('itinerary-drawer').classList.add('translate-x-full');
+    }
   <!-- Floating WhatsApp Concierge Button -->
   <a
     href="https://wa.me/254769479469?text=Hello%20Topi%20Afrika%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20safari."
