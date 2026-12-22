@@ -62,6 +62,7 @@
       color: #0F0E0D;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      text-size-adjust: 100%;
     }
     .hairline-t { border-top: 1px solid rgba(15, 14, 13, 0.10); }
     .hairline-b { border-bottom: 1px solid rgba(15, 14, 13, 0.10); }
@@ -75,13 +76,23 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom-fab {
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+    .safe-bottom-cookie {
+      bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 640px) {
+      .safe-bottom-fab { bottom: 1.5rem; }
+      .safe-bottom-cookie { bottom: 1.5rem; }
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-brass-500 selection:text-linen-50 pb-16 sm:pb-0">
+<body class="antialiased selection:bg-brass-500 selection:text-linen-50 pb-20 sm:pb-0">
 
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] bg-obsidian-950 text-linen-50 px-4 py-2 text-xs uppercase tracking-widest">
@@ -91,11 +102,11 @@
   <!-- STICKY NAVIGATION -->
   <header class="sticky top-0 z-40 bg-linen-50/95 backdrop-blur-md hairline-b no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3 min-w-0">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <span class="w-9 h-9 shrink-0 bg-obsidian-950 text-linen-50 font-serif text-lg flex items-center justify-center tracking-wider">TA</span>
         <div class="leading-none truncate">
           <span class="block font-serif text-lg sm:text-2xl text-obsidian-950 tracking-wide truncate">Topi Afrika Tours</span>
-          <span class="block text-[9px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-brass-600 mt-1">Nairobi &bull; Kenya</span>
+          <span class="block text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.26em] text-brass-600 mt-1">Nairobi &bull; Kenya</span>
         </div>
       </a>
 
@@ -107,11 +118,11 @@
         <a href="#investment" class="hover:text-obsidian-950 transition">Investment</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
           onclick="openBookingModal('The Fairmont Kenya All-Three Circuit')"
-          class="px-3.5 sm:px-5 py-2.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[10px] uppercase tracking-[0.2em] transition"
+          class="px-3.5 sm:px-5 py-2.5 bg-obsidian-950 hover:bg-brass-700 active:bg-brass-700 text-linen-50 text-[10px] uppercase tracking-[0.2em] transition"
         >
           Inquire
         </button>
@@ -121,22 +132,25 @@
           aria-label="Toggle navigation menu"
           aria-expanded="false"
           id="mobile-menu-btn"
-          class="md:hidden w-10 h-10 flex items-center justify-center border border-obsidian-950/15 text-obsidian-950"
+          class="md:hidden w-10 h-10 flex items-center justify-center border border-obsidian-950/15 text-obsidian-950 active:bg-linen-100"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
 
     <!-- MOBILE SLIDE-DOWN MENU -->
-    <nav id="mobile-menu" class="hidden md:hidden bg-linen-50 hairline-t px-4 py-4 space-y-1 text-xs uppercase tracking-[0.2em]">
-      <a href="#dmc-services" onclick="closeMobileMenu()" class="block py-3 px-2 border-b border-obsidian-950/5 text-obsidian-950">DMC Services</a>
-      <a href="#fairmont-circuit" onclick="closeMobileMenu()" class="block py-3 px-2 border-b border-obsidian-950/5 text-obsidian-950">The Circuit</a>
-      <a href="#gallery" onclick="closeMobileMenu()" class="block py-3 px-2 border-b border-obsidian-950/5 text-obsidian-950">Gallery</a>
-      <a href="#fleet" onclick="closeMobileMenu()" class="block py-3 px-2 border-b border-obsidian-950/5 text-obsidian-950">Fleet &amp; Transfers</a>
-      <a href="#investment" onclick="closeMobileMenu()" class="block py-3 px-2 text-obsidian-950">Investment</a>
+    <nav id="mobile-menu" class="hidden md:hidden bg-linen-50 hairline-t px-4 py-3 space-y-1 text-xs uppercase tracking-[0.2em] shadow-lg">
+      <a href="#dmc-services" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">DMC Services</a>
+      <a href="#fairmont-circuit" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">The Circuit</a>
+      <a href="#gallery" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Gallery</a>
+      <a href="#fleet" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Fleet &amp; Transfers</a>
+      <a href="#investment" onclick="closeMobileMenu()" class="block py-3.5 px-2 text-obsidian-950 active:bg-linen-100">Investment</a>
     </nav>
   </header>
 
@@ -152,12 +166,12 @@
       />
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/60 to-obsidian-950/35"></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-32 lg:py-36">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-32 lg:py-36">
         <div class="max-w-3xl">
-          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.3em] text-brass-500 mb-4 sm:mb-6">
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.3em] text-brass-500 mb-4 sm:mb-6">
             Karen, Nairobi &bull; Kenya DMC &amp; Private Safaris
           </p>
-          <h1 class="font-serif text-[2.4rem] sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight mb-5 sm:mb-6">
+          <h1 class="font-serif text-[2.3rem] sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight mb-5 sm:mb-6">
             The Fairmont Kenya <br class="hidden sm:block" />
             <span class="italic text-linen-200">All-Three Circuit</span>
           </h1>
@@ -168,13 +182,13 @@
             <button
               type="button"
               onclick="openBookingModal('The Fairmont Kenya All-Three Circuit')"
-              class="w-full sm:w-auto px-8 py-3.5 bg-linen-50 text-obsidian-950 hover:bg-brass-500 hover:text-linen-50 text-[11px] uppercase tracking-[0.22em] font-medium transition"
+              class="w-full sm:w-auto px-8 py-4 sm:py-3.5 bg-linen-50 text-obsidian-950 hover:bg-brass-500 hover:text-linen-50 active:bg-brass-500 active:text-linen-50 text-[11px] uppercase tracking-[0.22em] font-medium transition"
             >
               Reserve Your Dates
             </button>
             <a
               href="#dmc-services"
-              class="w-full sm:w-auto text-center px-8 py-3.5 border border-linen-50/35 text-linen-50 hover:border-linen-50 text-[11px] uppercase tracking-[0.22em] transition"
+              class="w-full sm:w-auto text-center px-8 py-4 sm:py-3.5 border border-linen-50/35 text-linen-50 hover:border-linen-50 text-[11px] uppercase tracking-[0.22em] transition"
             >
               Explore DMC Services &darr;
             </a>
@@ -185,19 +199,34 @@
 
     <!-- 2. COMPACT STATUS BAR -->
     <section aria-label="Live Desk Status and Currency" class="bg-linen-100 hairline-b no-print">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[10px] sm:text-[11px] uppercase tracking-[0.16em]">
-        <div class="flex items-center gap-2 text-obsidian-950">
-          <span class="w-1.5 h-1.5 rounded-full bg-brass-600 shrink-0"></span>
-          <span>Nairobi Desk (EAT): <strong id="nairobi-live-time" class="font-medium text-brass-700">--:--</strong></span>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.15em]">
+        <div class="flex items-center justify-between sm:justify-start gap-2 text-obsidian-950">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-brass-600 shrink-0"></span>
+            <span>Nairobi Desk (EAT): <strong id="nairobi-live-time" class="font-medium text-brass-700">--:--</strong></span>
+          </div>
+          <div class="flex sm:hidden items-center gap-2">
+            <label for="currency-toggle-mobile" class="sr-only">Currency</label>
+            <select
+              id="currency-toggle-mobile"
+              onchange="syncCurrency(this.value)"
+              class="bg-linen-50 border border-obsidian-950/15 text-obsidian-950 text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 focus:outline-none focus:border-brass-600"
+            >
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="KES">KES</option>
+            </select>
+          </div>
         </div>
         <div id="safari-season-label" class="text-obsidian-800/70">
           Peak Dry Season &bull; Big Cat Viewing
         </div>
-        <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2">
           <label for="currency-toggle" class="text-obsidian-800/60">Currency</label>
           <select
             id="currency-toggle"
-            onchange="updateCurrencyDisplay()"
+            onchange="syncCurrency(this.value)"
             class="bg-linen-50 border border-obsidian-950/15 text-obsidian-950 text-[11px] uppercase tracking-[0.14em] px-2.5 py-1.5 focus:outline-none focus:border-brass-600"
           >
             <option value="USD">USD ($)</option>
@@ -210,7 +239,7 @@
     </section>
 
     <!-- 3. FULL-SERVICE KENYA DMC GRID -->
-    <section id="dmc-services" class="py-16 sm:py-20 bg-linen-50 hairline-b">
+    <section id="dmc-services" class="py-14 sm:py-20 bg-linen-50 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 hairline-b">
           <div>
@@ -222,48 +251,48 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 pt-8 sm:pt-10">
           <div class="p-6 bg-linen-100/70 border border-obsidian-950/8 flex flex-col justify-between">
             <div>
               <p class="font-serif text-2xl text-brass-600 mb-2">01</p>
               <h3 class="font-serif text-xl text-obsidian-950 mb-2">Private Safaris</h3>
-              <p class="text-xs text-obsidian-800/75 font-light leading-relaxed">Tailor-made itineraries across Maasai Mara, Mount Kenya, Amboseli, Samburu, Lake Nakuru, and Tsavo.</p>
+              <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">Tailor-made itineraries across Maasai Mara, Mount Kenya, Amboseli, Samburu, Lake Nakuru, and Tsavo.</p>
             </div>
-            <button type="button" onclick="openBookingModal('Private Kenya Safari')" class="mt-5 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Inquire &rarr;</button>
+            <button type="button" onclick="openBookingModal('Private Kenya Safari')" class="mt-5 py-2 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Inquire &rarr;</button>
           </div>
 
           <div class="p-6 bg-linen-100/70 border border-obsidian-950/8 flex flex-col justify-between">
             <div>
               <p class="font-serif text-2xl text-brass-600 mb-2">02</p>
               <h3 class="font-serif text-xl text-obsidian-950 mb-2">4&times;4 Landcruiser Hire</h3>
-              <p class="text-xs text-obsidian-800/75 font-light leading-relaxed">Extended safari Landcruisers with pop-up roofs, inverters, coolers, and KPSGA-certified driver-guides.</p>
+              <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">Extended safari Landcruisers with pop-up roofs, inverters, coolers, and KPSGA-certified driver-guides.</p>
             </div>
-            <button type="button" onclick="openBookingModal('4x4 Landcruiser Hire')" class="mt-5 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Book Fleet &rarr;</button>
+            <button type="button" onclick="openBookingModal('4x4 Landcruiser Hire')" class="mt-5 py-2 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Book Fleet &rarr;</button>
           </div>
 
           <div class="p-6 bg-linen-100/70 border border-obsidian-950/8 flex flex-col justify-between">
             <div>
               <p class="font-serif text-2xl text-brass-600 mb-2">03</p>
               <h3 class="font-serif text-xl text-obsidian-950 mb-2">Airport Transfers</h3>
-              <p class="text-xs text-obsidian-800/75 font-light leading-relaxed">24/7 meet-and-greet transfers between JKIA, Wilson Airport, Nairobi hotels, and upcountry airstrips.</p>
+              <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">24/7 meet-and-greet transfers between JKIA, Wilson Airport, Nairobi hotels, and upcountry airstrips.</p>
             </div>
-            <button type="button" onclick="openBookingModal('Airport Transfer (JKIA / Wilson)')" class="mt-5 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Book Transfer &rarr;</button>
+            <button type="button" onclick="openBookingModal('Airport Transfer (JKIA / Wilson)')" class="mt-5 py-2 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Book Transfer &rarr;</button>
           </div>
 
           <div class="p-6 bg-linen-100/70 border border-obsidian-950/8 flex flex-col justify-between">
             <div>
               <p class="font-serif text-2xl text-brass-600 mb-2">04</p>
               <h3 class="font-serif text-xl text-obsidian-950 mb-2">Kenya Hotel Desk</h3>
-              <p class="text-xs text-obsidian-800/75 font-light leading-relaxed">Contracted rates at Nairobi city hotels, luxury Mara camps, Rift Valley retreats, and Diani/Mombasa resorts.</p>
+              <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">Contracted rates at Nairobi city hotels, luxury Mara camps, Rift Valley retreats, and Diani/Mombasa resorts.</p>
             </div>
-            <button type="button" onclick="openBookingModal('Kenya Hotel Booking')" class="mt-5 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Request Rates &rarr;</button>
+            <button type="button" onclick="openBookingModal('Kenya Hotel Booking')" class="mt-5 py-2 text-left text-[10px] uppercase tracking-[0.2em] text-brass-700 hover:text-obsidian-950 font-medium transition">Request Rates &rarr;</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. THE THREE CHAPTERS -->
-    <section id="fairmont-circuit" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="fairmont-circuit" class="py-14 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-10 hairline-b">
         <div>
           <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-brass-600 mb-2">Signature Itinerary</p>
@@ -274,7 +303,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 pt-10 sm:pt-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-10 pt-8 sm:pt-14">
         <!-- Chapter I -->
         <article class="flex flex-col justify-between bg-linen-100/60 border border-obsidian-950/8">
           <div>
@@ -295,10 +324,10 @@
             </div>
           </div>
           <div class="px-6 sm:px-7 py-4 hairline-t flex items-center justify-between">
-            <button onclick="openItineraryDrawer('norfolk')" class="py-1 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
+            <button onclick="openItineraryDrawer('norfolk')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
               View Schedule
             </button>
-            <button onclick="openBookingModal('Chapter I: Fairmont The Norfolk')" class="py-1 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
+            <button onclick="openBookingModal('Chapter I: Fairmont The Norfolk')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
               Select &rarr;
             </button>
           </div>
@@ -324,10 +353,10 @@
             </div>
           </div>
           <div class="px-6 sm:px-7 py-4 hairline-t flex items-center justify-between">
-            <button onclick="openItineraryDrawer('mtkenya')" class="py-1 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
+            <button onclick="openItineraryDrawer('mtkenya')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
               View Schedule
             </button>
-            <button onclick="openBookingModal('Chapter II: Mount Kenya Safari Club')" class="py-1 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
+            <button onclick="openBookingModal('Chapter II: Mount Kenya Safari Club')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
               Select &rarr;
             </button>
           </div>
@@ -353,10 +382,10 @@
             </div>
           </div>
           <div class="px-6 sm:px-7 py-4 hairline-t flex items-center justify-between">
-            <button onclick="openItineraryDrawer('mara')" class="py-1 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
+            <button onclick="openItineraryDrawer('mara')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
               View Schedule
             </button>
-            <button onclick="openBookingModal('Chapter III: Fairmont Mara Safari Club')" class="py-1 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
+            <button onclick="openBookingModal('Chapter III: Fairmont Mara Safari Club')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
               Select &rarr;
             </button>
           </div>
@@ -365,7 +394,7 @@
     </section>
 
     <!-- 5. CURATED PROPERTY PHOTO GALLERY (Filterable + Lightbox) -->
-    <section id="gallery" class="py-16 sm:py-24 bg-linen-100 hairline-t hairline-b">
+    <section id="gallery" class="py-14 sm:py-24 bg-linen-100 hairline-t hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-8 sm:pb-10 hairline-b">
           <div>
@@ -374,7 +403,7 @@
           </div>
 
           <!-- Horizontally scrollable tabs on small phones -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 no-print" role="tablist" aria-label="Filter gallery by property">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-print" role="tablist" aria-label="Filter gallery by property">
             <button type="button" onclick="filterGallery('all', this)" class="gallery-tab gallery-tab-active shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 transition">All</button>
             <button type="button" onclick="filterGallery('norfolk', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">The Norfolk</button>
             <button type="button" onclick="filterGallery('mtkenya', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Mount Kenya</button>
@@ -389,18 +418,18 @@
     </section>
 
     <!-- 6. 4x4 FLEET, AIRPORT TRANSFERS & B2B AGENT DESK -->
-    <section id="fleet" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="fleet" class="py-14 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
       <div class="pb-8 sm:pb-12 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-brass-600 mb-2">Logistics &amp; Fleet</p>
           <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Fleet, Transfers &amp; B2B Desk</h2>
         </div>
-        <button type="button" onclick="openBookingModal('B2B / Custom DMC Itinerary')" class="self-start md:self-auto px-5 py-2.5 border border-obsidian-950/25 text-obsidian-950 hover:border-obsidian-950 text-[10px] uppercase tracking-[0.2em] transition">
+        <button type="button" onclick="openBookingModal('B2B / Custom DMC Itinerary')" class="self-start md:self-auto px-5 py-3 border border-obsidian-950/25 text-obsidian-950 hover:border-obsidian-950 text-[10px] uppercase tracking-[0.2em] transition">
           Partner / Agent Inquiry
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-8 sm:pt-10">
         <div class="p-6 sm:p-7 bg-linen-100/60 border border-obsidian-950/8 flex flex-col justify-between">
           <div>
             <p class="text-[10px] uppercase tracking-[0.22em] text-brass-600 mb-2">Safari Fleet</p>
@@ -443,13 +472,13 @@
     </section>
 
     <!-- 7. THE STANDARD -->
-    <section id="standard" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 hairline-t">
+    <section id="standard" class="py-14 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 hairline-t">
       <div class="pb-8 sm:pb-12 hairline-b">
         <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-brass-600 mb-2">The Topi Afrika Standard</p>
         <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">Precision in Every Detail</h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pt-10 sm:pt-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pt-8 sm:pt-12">
         <div>
           <p class="font-serif text-3xl text-brass-600 mb-2">01</p>
           <h3 class="font-serif text-xl text-obsidian-950 mb-2">Private 4&times;4 Fleet</h3>
@@ -482,14 +511,14 @@
     </section>
 
     <!-- 8. GUEST REFLECTIONS -->
-    <section id="reflections" class="py-16 sm:py-24 bg-obsidian-950 text-linen-50">
+    <section id="reflections" class="py-14 sm:py-24 bg-obsidian-950 text-linen-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="pb-8 sm:pb-12 border-b border-linen-50/15">
           <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-brass-500 mb-2">Guest Reflections</p>
           <h2 class="font-serif text-3xl sm:text-5xl font-normal">Field Notes from Recent Travelers</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-10 sm:pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-8 sm:pt-12">
           <blockquote class="flex flex-col justify-between p-6 sm:p-8 border border-linen-50/12 bg-obsidian-900/50">
             <p class="font-serif italic text-lg sm:text-xl text-linen-100 leading-relaxed mb-6 sm:mb-8">
               &ldquo;Every transition felt effortless. Moving between all three Fairmont sanctuaries in one private flow was unforgettable.&rdquo;
@@ -524,7 +553,7 @@
     </section>
 
     <!-- 9. INVESTMENT & PAYMENT -->
-    <section id="investment" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="investment" class="py-14 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
       <div class="bg-linen-100 border border-obsidian-950/10 p-6 sm:p-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 hairline-b">
           <div>
@@ -566,7 +595,7 @@
             <button
               type="button"
               onclick="window.print()"
-              class="w-full sm:w-auto px-5 py-3 border border-obsidian-950/25 text-obsidian-950 hover:border-obsidian-950 text-[10px] uppercase tracking-[0.2em] transition"
+              class="w-full sm:w-auto px-5 py-3.5 sm:py-3 border border-obsidian-950/25 text-obsidian-950 hover:border-obsidian-950 text-[10px] uppercase tracking-[0.2em] transition"
             >
               Download PDF Dossier
             </button>
@@ -575,7 +604,7 @@
               href="https://wa.me/254769479469?text=Hello%20Topi%20Afrika%20Tours%2C%20please%20send%20me%20the%20secure%2030%25%20deposit%20payment%20link%20for%20the%20Fairmont%20Kenya%20Circuit."
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto text-center px-6 py-3 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[10px] uppercase tracking-[0.2em] transition"
+              class="w-full sm:w-auto text-center px-6 py-3.5 sm:py-3 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[10px] uppercase tracking-[0.2em] transition"
             >
               Pay 30% Deposit &rarr;
             </a>
@@ -595,16 +624,16 @@
           Bespoke journeys across Kenya’s most iconic conservancies and sanctuaries.
         </p>
       </div>
-      <div class="space-y-1.5 text-xs">
+      <div class="space-y-2 text-xs">
         <p class="text-[10px] uppercase tracking-[0.22em] text-brass-500 mb-3">Contact</p>
-        <p><a href="mailto:topiafrikatours@gmail.com" class="hover:text-linen-50 transition">topiafrikatours@gmail.com</a></p>
-        <p><a href="tel:+254769479469" class="hover:text-linen-50 transition">+254 769 479 469</a></p>
+        <p><a href="mailto:topiafrikatours@gmail.com" class="inline-block py-0.5 hover:text-linen-50 transition">topiafrikatours@gmail.com</a></p>
+        <p><a href="tel:+254769479469" class="inline-block py-0.5 hover:text-linen-50 transition">+254 769 479 469</a></p>
         <p class="text-linen-300/60">Karen, Nairobi, Kenya</p>
       </div>
-      <div class="space-y-1.5 text-xs no-print">
+      <div class="space-y-2 text-xs no-print">
         <p class="text-[10px] uppercase tracking-[0.22em] text-brass-500 mb-3">Policies</p>
-        <p><button type="button" onclick="openLegalModal('privacy')" class="hover:text-linen-50 transition">Privacy Policy</button></p>
-        <p><button type="button" onclick="openLegalModal('terms')" class="hover:text-linen-50 transition">Booking &amp; Cancellation Terms</button></p>
+        <p><button type="button" onclick="openLegalModal('privacy')" class="py-0.5 hover:text-linen-50 transition">Privacy Policy</button></p>
+        <p><button type="button" onclick="openLegalModal('terms')" class="py-0.5 hover:text-linen-50 transition">Booking &amp; Cancellation Terms</button></p>
       </div>
     </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-linen-300/50">
@@ -614,7 +643,7 @@
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[80] hidden items-center justify-center bg-obsidian-950/95 backdrop-blur-sm p-4 sm:p-8 no-print">
-    <button type="button" onclick="closeLightbox()" class="absolute top-5 right-5 px-3 py-2 text-linen-100 hover:text-brass-500 text-xs uppercase tracking-[0.2em]">
+    <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 px-4 py-2.5 text-linen-100 hover:text-brass-500 text-xs uppercase tracking-[0.2em]">
       Close &times;
     </button>
     <div onclick="event.stopPropagation()" class="max-w-4xl w-full text-center">
@@ -633,7 +662,7 @@
           <p id="drawer-subtitle" class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-1">Chapter Preview</p>
           <h3 id="drawer-title" class="font-serif text-2xl text-obsidian-950">Fairmont Circuit</h3>
         </div>
-        <button onclick="closeItineraryDrawer()" class="py-1 text-xs uppercase tracking-[0.18em] text-obsidian-800/60 hover:text-obsidian-950">Close &times;</button>
+        <button onclick="closeItineraryDrawer()" class="py-2 px-2 -mr-2 text-xs uppercase tracking-[0.18em] text-obsidian-800/60 hover:text-obsidian-950">Close &times;</button>
       </div>
       <div id="drawer-days" class="pt-6 space-y-5"></div>
     </div>
@@ -641,7 +670,7 @@
       <button
         type="button"
         onclick="closeItineraryDrawer(); openBookingModal(document.getElementById('drawer-title').textContent);"
-        class="w-full py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.22em] transition"
+        class="w-full py-4 sm:py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.22em] transition"
       >
         Reserve This Chapter &rarr;
       </button>
@@ -649,16 +678,16 @@
   </aside>
 
   <!-- BOOKING / INQUIRY MODAL -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-obsidian-950/70 backdrop-blur-sm p-0 sm:p-4 no-print">
-    <div class="bg-linen-50 text-obsidian-950 w-full sm:max-w-lg shadow-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
-      <button onclick="closeBookingModal()" class="absolute top-5 right-5 py-1 text-xs uppercase tracking-[0.18em] text-obsidian-800/60 hover:text-obsidian-950">Close &times;</button>
+  <div id="booking-modal" onclick="closeBookingModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-obsidian-950/70 backdrop-blur-sm p-0 sm:p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-linen-50 text-obsidian-950 w-full sm:max-w-lg shadow-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 py-2 px-2 text-xs uppercase tracking-[0.18em] text-obsidian-800/60 hover:text-obsidian-950">Close &times;</button>
       <p class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-1">Private Safari &amp; DMC Desk</p>
       <h3 class="font-serif text-2xl sm:text-3xl mb-5 sm:mb-6">Request Your Proposal</h3>
 
       <form id="inquiry-form" onsubmit="submitInquiry(event)" class="space-y-4">
         <div>
           <label for="inq-region" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Service / Circuit</label>
-          <select id="inq-region" name="region" class="w-full bg-linen-100 border border-obsidian-950/15 px-3 py-3 text-sm text-obsidian-950 focus:outline-none focus:border-brass-600">
+          <select id="inq-region" name="region" class="w-full bg-linen-100 border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm text-obsidian-950 focus:outline-none focus:border-brass-600">
             <option value="The Fairmont Kenya All-Three Circuit">The Fairmont Kenya All-Three Circuit</option>
             <option value="Chapter I: Fairmont The Norfolk">Chapter I: Fairmont The Norfolk</option>
             <option value="Chapter II: Mount Kenya Safari Club">Chapter II: Mount Kenya Safari Club</option>
@@ -673,28 +702,28 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="inq-name" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Full Name *</label>
-            <input id="inq-name" name="name" type="text" required placeholder="e.g. Claire Bennett" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-sm focus:outline-none focus:border-brass-600" />
+            <input id="inq-name" name="name" type="text" required placeholder="e.g. Claire Bennett" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600" />
           </div>
           <div>
             <label for="inq-email" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Email *</label>
-            <input id="inq-email" name="email" type="email" required placeholder="you@example.com" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-sm focus:outline-none focus:border-brass-600" />
+            <input id="inq-email" name="email" type="email" required placeholder="you@example.com" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="inq-month" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Travel Month</label>
-            <input id="inq-month" name="month" type="text" placeholder="e.g. August 2027" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-sm focus:outline-none focus:border-brass-600" />
+            <input id="inq-month" name="month" type="text" placeholder="e.g. August 2027" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600" />
           </div>
           <div>
             <label for="inq-travelers" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Party Size</label>
-            <input id="inq-travelers" name="travelers" type="text" placeholder="e.g. 2 Adults" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-sm focus:outline-none focus:border-brass-600" />
+            <input id="inq-travelers" name="travelers" type="text" placeholder="e.g. 2 Adults" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600" />
           </div>
         </div>
         <div>
           <label for="inq-notes" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Notes</label>
-          <textarea id="inq-notes" name="notes" rows="3" placeholder="Special requests, flight times, dietary needs, or preferred hotels..." class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-sm focus:outline-none focus:border-brass-600"></textarea>
+          <textarea id="inq-notes" name="notes" rows="3" placeholder="Special requests, flight times, dietary needs, or preferred hotels..." class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600"></textarea>
         </div>
-        <button id="inq-submit-btn" type="submit" class="w-full py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.22em] transition">
+        <button id="inq-submit-btn" type="submit" class="w-full py-4 sm:py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.22em] transition">
           Submit Private Inquiry &rarr;
         </button>
       </form>
@@ -702,9 +731,9 @@
   </div>
 
   <!-- LEGAL MODAL -->
-  <div id="legal-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-obsidian-950/70 backdrop-blur-sm p-4 no-print">
-    <div class="bg-linen-50 text-obsidian-950 w-full max-w-lg shadow-2xl p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto">
-      <button onclick="closeLegalModal()" class="absolute top-5 right-5 py-1 text-xs uppercase tracking-[0.18em] text-obsidian-800/60 hover:text-obsidian-950">Close &times;</button>
+  <div id="legal-modal" onclick="closeLegalModal()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-obsidian-950/70 backdrop-blur-sm p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-linen-50 text-obsidian-950 w-full max-w-lg shadow-2xl p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeLegalModal()" class="absolute top-4 right-4 py-2 px-2 text-xs uppercase tracking-[0.18em] text-obsidian-800/60 hover:text-obsidian-950">Close &times;</button>
       <h3 id="legal-title" class="font-serif text-2xl mb-4">Privacy Policy</h3>
       <div id="legal-body" class="text-xs sm:text-sm text-obsidian-800/75 space-y-3 leading-relaxed"></div>
     </div>
@@ -714,12 +743,12 @@
   <div id="toast-banner" class="fixed top-20 right-4 left-4 sm:left-auto sm:right-6 z-[70] hidden bg-obsidian-950 text-linen-50 px-5 py-3.5 shadow-xl border border-brass-500/40 text-xs sm:max-w-sm no-print"></div>
 
   <!-- COOKIE BANNER -->
-  <div id="cookie-banner" class="fixed bottom-20 sm:bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-xs z-40 hidden bg-obsidian-950 text-linen-100 p-4 shadow-2xl border border-linen-50/15 no-print">
+  <div id="cookie-banner" class="fixed safe-bottom-cookie left-4 right-4 sm:left-auto sm:right-6 sm:max-w-xs z-40 hidden bg-obsidian-950 text-linen-100 p-4 shadow-2xl border border-linen-50/15 no-print">
     <p class="text-[11px] leading-relaxed mb-3">
       We use essential storage to remember your currency preference. <button type="button" onclick="openLegalModal('privacy')" class="underline text-brass-500">Privacy</button>.
     </p>
     <div class="flex justify-end">
-      <button type="button" onclick="acceptCookies()" class="px-4 py-1.5 bg-linen-50 text-obsidian-950 text-[10px] uppercase tracking-[0.18em] font-medium hover:bg-brass-500 hover:text-linen-50 transition">
+      <button type="button" onclick="acceptCookies()" class="px-4 py-2 bg-linen-50 text-obsidian-950 text-[10px] uppercase tracking-[0.18em] font-medium hover:bg-brass-500 hover:text-linen-50 transition">
         Accept
       </button>
     </div>
@@ -731,7 +760,7 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with Topi Afrika Tours on WhatsApp"
-    class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 border border-brass-500/40 px-4 py-3 rounded-full shadow-2xl transition no-print"
+    class="fixed safe-bottom-fab left-4 sm:left-6 z-50 flex items-center gap-2.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 border border-brass-500/40 px-4 py-3 rounded-full shadow-2xl transition no-print"
   >
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-[#25D366] shrink-0">
       <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.93 11.93 0 005.85 1.49h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.4zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.84 9.84 0 01-1.51-5.23c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.44-4.43 9.87-9.88 9.87zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
@@ -743,19 +772,41 @@
   <script>
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
+    // Helper: lock/unlock background scroll when overlays are open
+    function setScrollLock(locked) {
+      document.body.style.overflow = locked ? 'hidden' : '';
+    }
+
     // Mobile Menu Toggle
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
       const isHidden = menu.classList.contains('hidden');
       menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
       btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
     }
 
     function closeMobileMenu() {
       document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon-open').classList.remove('hidden');
+      document.getElementById('menu-icon-close').classList.add('hidden');
       document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
     }
+
+    // Escape key closes any open overlay
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeItineraryDrawer();
+        closeBookingModal();
+        closeLegalModal();
+        closeMobileMenu();
+      }
+    });
 
     // Curated Real Photos for All Three Properties
     const GALLERY_ITEMS = [
@@ -822,12 +873,14 @@
       const modal = document.getElementById('lightbox-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      setScrollLock(true);
     }
 
     function closeLightbox() {
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      setScrollLock(false);
     }
 
     renderGallery('all');
@@ -877,9 +930,17 @@
       KES: { symbol: 'KSh ', rate: 129 }
     };
 
-    function updateCurrencyDisplay() {
+    function syncCurrency(code) {
+      const desktopSel = document.getElementById('currency-toggle');
+      const mobileSel = document.getElementById('currency-toggle-mobile');
+      if (desktopSel) desktopSel.value = code;
+      if (mobileSel) mobileSel.value = code;
+      updateCurrencyDisplay(code);
+    }
+
+    function updateCurrencyDisplay(forcedCode) {
       const sel = document.getElementById('currency-toggle');
-      const code = sel ? sel.value : 'USD';
+      const code = forcedCode || (sel ? sel.value : 'USD');
       const cfg = FX_RATES[code] || FX_RATES.USD;
       const total = Math.round(BASE_TOTAL_USD * cfg.rate).toLocaleString();
       const deposit = Math.round(BASE_DEPOSIT_USD * cfg.rate).toLocaleString();
@@ -898,8 +959,7 @@
     try {
       const saved = localStorage.getItem('topi_currency');
       if (saved && FX_RATES[saved]) {
-        document.getElementById('currency-toggle').value = saved;
-        updateCurrencyDisplay();
+        syncCurrency(saved);
       }
     } catch (_) {}
 
@@ -942,16 +1002,18 @@
         <div class="pb-5 hairline-b">
           <p class="text-[10px] uppercase tracking-[0.22em] text-brass-600 mb-1">${d.day}</p>
           <h4 class="font-serif text-lg text-obsidian-950 mb-1.5">${d.heading}</h4>
-          <p class="text-xs text-obsidian-800/75 font-light leading-relaxed">${d.text}</p>
+          <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">${d.text}</p>
         </div>
       `).join('');
       document.getElementById('itinerary-drawer-backdrop').classList.remove('hidden');
       document.getElementById('itinerary-drawer').classList.remove('translate-x-full');
+      setScrollLock(true);
     }
 
     function closeItineraryDrawer() {
       document.getElementById('itinerary-drawer-backdrop').classList.add('hidden');
       document.getElementById('itinerary-drawer').classList.add('translate-x-full');
+      setScrollLock(false);
     }
 
     function openBookingModal(region) {
@@ -970,12 +1032,14 @@
       const modal = document.getElementById('booking-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      setScrollLock(true);
     }
 
     function closeBookingModal() {
       const modal = document.getElementById('booking-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      setScrollLock(false);
     }
 
     async function submitInquiry(e) {
@@ -1039,12 +1103,14 @@
       const modal = document.getElementById('legal-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      setScrollLock(true);
     }
 
     function closeLegalModal() {
       const modal = document.getElementById('legal-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      setScrollLock(false);
     }
 
     function acceptCookies() {
