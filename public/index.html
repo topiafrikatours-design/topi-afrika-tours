@@ -113,6 +113,7 @@
       <nav class="hidden md:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] text-obsidian-800/75">
         <a href="#dmc-services" class="hover:text-obsidian-950 transition">DMC Services</a>
         <a href="#fairmont-circuit" class="hover:text-obsidian-950 transition">Circuit</a>
+        <a href="#destinations" class="hover:text-obsidian-950 transition">Destinations</a>
         <a href="#gallery" class="hover:text-obsidian-950 transition">Gallery</a>
         <a href="#fleet" class="hover:text-obsidian-950 transition">Fleet &amp; Transfers</a>
         <a href="#investment" class="hover:text-obsidian-950 transition">Investment</a>
@@ -148,6 +149,7 @@
     <nav id="mobile-menu" class="hidden md:hidden bg-linen-50 hairline-t px-4 py-3 space-y-1 text-xs uppercase tracking-[0.2em] shadow-lg">
       <a href="#dmc-services" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">DMC Services</a>
       <a href="#fairmont-circuit" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">The Circuit</a>
+      <a href="#destinations" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Destinations</a>
       <a href="#gallery" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Gallery</a>
       <a href="#fleet" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Fleet &amp; Transfers</a>
       <a href="#investment" onclick="closeMobileMenu()" class="block py-3.5 px-2 text-obsidian-950 active:bg-linen-100">Investment</a>
@@ -393,6 +395,113 @@
       </div>
     </section>
 
+    <!-- 4B. EAST AFRICA DESTINATIONS (Tanzania, Uganda & Rwanda) -->
+    <section id="destinations" class="py-14 sm:py-24 bg-linen-50 hairline-t">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-10 hairline-b">
+          <div>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-brass-600 mb-2">Beyond Kenya</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian-950">East Africa Destinations</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-obsidian-800/70 font-light max-w-sm leading-relaxed">
+            Seamless cross-border circuits linking Kenya with <span class="text-obsidian-950 font-medium">Tanzania, Uganda &amp; Rwanda</span>. Tap any destination to open its dedicated lodge &amp; itinerary guide.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-10 pt-8 sm:pt-14">
+          <!-- Tanzania -->
+          <article class="flex flex-col justify-between bg-linen-100/60 border border-obsidian-950/8">
+            <div>
+              <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80"
+                  loading="lazy"
+                  onerror="this.style.display='none';"
+                  alt="Serengeti plains in Tanzania"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6 sm:p-7">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-2">Tanzania &bull; Serengeti &amp; Zanzibar</p>
+                <h3 class="font-serif text-2xl text-obsidian-950 mb-2.5">Tanzania</h3>
+                <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">
+                  Endless Serengeti plains, the Ngorongoro Crater, Tarangire elephants, and private Zanzibar coastal retreats.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 py-4 hairline-t flex items-center justify-between">
+              <button type="button" onclick="openDestinationPage('tanzania')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
+                View Hotels &amp; Guide
+              </button>
+              <button type="button" onclick="openBookingModal('Tanzania: Serengeti & Ngorongoro')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
+                Inquire &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Uganda -->
+          <article class="flex flex-col justify-between bg-linen-100/60 border border-obsidian-950/8">
+            <div>
+              <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80"
+                  loading="lazy"
+                  onerror="this.style.display='none';"
+                  alt="Lush highlands and savanna in Uganda"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6 sm:p-7">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-2">Uganda &bull; Bwindi &amp; Nile</p>
+                <h3 class="font-serif text-2xl text-obsidian-950 mb-2.5">Uganda</h3>
+                <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">
+                  Mountain gorilla trekking in Bwindi Impenetrable Forest, chimpanzees in Kibale, and boat safaris on the Nile.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 py-4 hairline-t flex items-center justify-between">
+              <button type="button" onclick="openDestinationPage('uganda')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
+                View Hotels &amp; Guide
+              </button>
+              <button type="button" onclick="openBookingModal('Uganda: Gorilla & Wildlife Safari')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
+                Inquire &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Rwanda -->
+          <article class="flex flex-col justify-between bg-linen-100/60 border border-obsidian-950/8">
+            <div>
+              <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=80"
+                  loading="lazy"
+                  onerror="this.style.display='none';"
+                  alt="Misty mountain ranges in Rwanda"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6 sm:p-7">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-2">Rwanda &bull; Volcanoes &amp; Kigali</p>
+                <h3 class="font-serif text-2xl text-obsidian-950 mb-2.5">Rwanda</h3>
+                <p class="text-xs sm:text-sm text-obsidian-800/75 font-light leading-relaxed">
+                  Land of a Thousand Hills: Volcanoes National Park gorilla permits, Nyungwe canopy walks, and Kigali city elegance.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 py-4 hairline-t flex items-center justify-between">
+              <button type="button" onclick="openDestinationPage('rwanda')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-brass-700 hover:text-obsidian-950 font-medium transition">
+                View Hotels &amp; Guide
+              </button>
+              <button type="button" onclick="openBookingModal('Rwanda: Gorilla & Kigali Retreat')" class="py-2 text-[11px] uppercase tracking-[0.18em] text-obsidian-950 hover:text-brass-600 font-medium transition">
+                Inquire &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. CURATED PROPERTY PHOTO GALLERY (Filterable + Lightbox) -->
     <section id="gallery" class="py-14 sm:py-24 bg-linen-100 hairline-t hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -613,6 +722,44 @@
       </div>
     </section>
 
+    <!-- 10. GDPR-COMPLIANT NEWSLETTER -->
+    <section id="newsletter" class="py-12 sm:py-16 bg-linen-100 hairline-t no-print">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <p class="text-[10px] uppercase tracking-[0.26em] text-brass-600 mb-2">Seasonal Dispatches</p>
+        <h2 class="font-serif text-2xl sm:text-4xl text-obsidian-950 mb-3">Subscribe to Our Safari Letter</h2>
+        <p class="text-xs sm:text-sm text-obsidian-800/70 font-light mb-6 max-w-lg mx-auto leading-relaxed">
+          Receive migration updates, new East Africa routes, and seasonal offers. Double opt-in confirmation keeps your inbox protected.
+        </p>
+
+        <form id="newsletter-form" onsubmit="submitNewsletter(event)" class="max-w-md mx-auto space-y-3 text-left">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <label for="nl-email" class="sr-only">Email address</label>
+            <input
+              id="nl-email"
+              type="email"
+              required
+              placeholder="Enter your email address"
+              class="flex-1 bg-white border border-obsidian-950/15 px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600"
+            />
+            <button
+              id="nl-submit-btn"
+              type="submit"
+              class="px-6 py-3 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[10px] uppercase tracking-[0.2em] transition shrink-0"
+            >
+              Subscribe
+            </button>
+          </div>
+          <label class="flex items-start gap-2.5 text-[11px] text-obsidian-800/75 cursor-pointer">
+            <input id="nl-gdpr" type="checkbox" required class="mt-0.5 accent-obsidian-950" />
+            <span>
+              I agree to receive occasional updates from Topi Afrika Tours and understand I can confirm or unsubscribe anytime under the <button type="button" onclick="openLegalModal('privacy')" class="underline text-brass-700">Privacy Policy</button>.
+            </span>
+          </label>
+        </form>
+        <p id="nl-confirm-note" class="hidden mt-4 text-xs text-brass-700 font-medium"></p>
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
@@ -677,6 +824,44 @@
     </div>
   </aside>
 
+  <!-- DEDICATED DESTINATION GUIDE MODAL (Tanzania / Uganda / Rwanda) -->
+  <div id="destination-modal" onclick="closeDestinationPage()" class="fixed inset-0 z-[55] hidden items-end sm:items-center justify-center bg-obsidian-950/75 backdrop-blur-sm p-0 sm:p-6 no-print">
+    <div onclick="event.stopPropagation()" class="bg-linen-50 text-obsidian-950 w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="relative aspect-[16/7] bg-obsidian-900 overflow-hidden">
+        <img id="dest-hero-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/25 to-transparent"></div>
+        <button type="button" onclick="closeDestinationPage()" class="absolute top-4 right-4 px-3.5 py-2 bg-obsidian-950/80 text-linen-50 text-[10px] uppercase tracking-[0.2em] hover:bg-brass-700 transition">
+          Close &times;
+        </button>
+        <div class="absolute bottom-5 left-6 right-6 text-linen-50">
+          <p id="dest-eyebrow" class="text-[10px] uppercase tracking-[0.26em] text-brass-500 mb-1"></p>
+          <h3 id="dest-title" class="font-serif text-3xl sm:text-4xl"></h3>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <p id="dest-summary" class="text-xs sm:text-sm text-obsidian-800/80 font-light leading-relaxed"></p>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-brass-600 mb-3">Signature Hotels &amp; Lodges</p>
+          <div id="dest-hotels" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="pt-5 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-[11px] text-obsidian-800/65">Combine seamlessly with Kenya via regional flights.</span>
+          <button
+            id="dest-inquire-btn"
+            type="button"
+            onclick=""
+            class="w-full sm:w-auto px-6 py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[10px] uppercase tracking-[0.2em] transition"
+          >
+            Request Tailor-Made Quote &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- BOOKING / INQUIRY MODAL -->
   <div id="booking-modal" onclick="closeBookingModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-obsidian-950/70 backdrop-blur-sm p-0 sm:p-4 no-print">
     <div onclick="event.stopPropagation()" class="bg-linen-50 text-obsidian-950 w-full sm:max-w-lg shadow-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
@@ -692,6 +877,9 @@
             <option value="Chapter I: Fairmont The Norfolk">Chapter I: Fairmont The Norfolk</option>
             <option value="Chapter II: Mount Kenya Safari Club">Chapter II: Mount Kenya Safari Club</option>
             <option value="Chapter III: Fairmont Mara Safari Club">Chapter III: Fairmont Mara Safari Club</option>
+            <option value="Tanzania: Serengeti & Ngorongoro">Tanzania: Serengeti &amp; Ngorongoro</option>
+            <option value="Uganda: Gorilla & Wildlife Safari">Uganda: Gorilla &amp; Wildlife Safari</option>
+            <option value="Rwanda: Gorilla & Kigali Retreat">Rwanda: Gorilla &amp; Kigali Retreat</option>
             <option value="4x4 Landcruiser Hire">4x4 Landcruiser Hire</option>
             <option value="Airport Transfer (JKIA / Wilson)">Airport Transfer (JKIA / Wilson)</option>
             <option value="Kenya Hotel Booking">Kenya Hotel Booking</option>
@@ -802,6 +990,7 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeItineraryDrawer();
+        closeDestinationPage();
         closeBookingModal();
         closeLegalModal();
         closeMobileMenu();
@@ -1014,6 +1203,118 @@
       document.getElementById('itinerary-drawer-backdrop').classList.add('hidden');
       document.getElementById('itinerary-drawer').classList.add('translate-x-full');
       setScrollLock(false);
+    }
+
+    // Dedicated East Africa Destination Data (Tanzania, Uganda, Rwanda)
+    const DESTINATION_PAGES = {
+      tanzania: {
+        eyebrow: 'East Africa • Serengeti, Ngorongoro & Zanzibar',
+        title: 'Tanzania',
+        hero: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80',
+        summary: 'From the Great Migration across the Serengeti and big cats inside the Ngorongoro Crater to barefoot luxury along Zanzibar’s spice coast—coordinated with private 4x4 vehicles and scheduled bush flights.',
+        inquiryLabel: 'Tanzania: Serengeti & Ngorongoro',
+        hotels: [
+          { name: 'Four Seasons Safari Lodge Serengeti', area: 'Central Serengeti', note: 'Waterhole-facing suites with private game drives.' },
+          { name: 'Ngorongoro Crater Lodge', area: 'Ngorongoro Rim', note: 'Iconic crater-edge vantage for dawn descents.' },
+          { name: 'Singita Grumeti', area: 'Western Corridor', note: 'Private conservation reserve exclusivity.' },
+          { name: 'Baraza Resort & Spa', area: 'Zanzibar Coast', note: 'All-inclusive beachfront Swahili villas.' }
+        ]
+      },
+      uganda: {
+        eyebrow: 'East Africa • Bwindi, Kibale & Murchison Falls',
+        title: 'Uganda',
+        hero: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80',
+        summary: 'Encounter endangered mountain gorillas in Bwindi Impenetrable Forest, track chimpanzees through Kibale, and pair rainforest mornings with classic boat safaris along the Nile.',
+        inquiryLabel: 'Uganda: Gorilla & Wildlife Safari',
+        hotels: [
+          { name: 'Sanctuary Gorilla Forest Camp', area: 'Bwindi National Park', note: 'Located right inside the park for early treks.' },
+          { name: 'Clouds Mountain Gorilla Lodge', area: 'Nkuringo, Bwindi', note: 'High-altitude stone cottages facing the Virungas.' },
+          { name: 'Kyaninga Lodge', area: 'Kibale / Crater Lakes', note: 'Hand-crafted timber suites overlooking Lake Kyaninga.' },
+          { name: 'Nile Safari Lodge', area: 'Murchison Falls', note: 'Riverside luxury bandas on the Victoria Nile.' }
+        ]
+      },
+      rwanda: {
+        eyebrow: 'East Africa • Kigali, Volcanoes & Nyungwe',
+        title: 'Rwanda',
+        hero: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1400&q=80',
+        summary: 'Known as the Land of a Thousand Hills, Rwanda offers effortless helicopter transfers, world-class gorilla trekking permits, tea-estate retreats in Nyungwe, and refined hospitality in Kigali.',
+        inquiryLabel: 'Rwanda: Gorilla & Kigali Retreat',
+        hotels: [
+          { name: 'Singita Kwitonda Lodge', area: 'Volcanoes National Park', note: 'Direct border access to gorilla trekking trails.' },
+          { name: 'One&Only Gorilla’s Nest', area: 'Kinigi Foothills', note: 'Forest-suspended suites amid eucalyptus groves.' },
+          { name: 'One&Only Nyungwe House', area: 'Nyungwe Forest', note: 'Set within a working highland tea plantation.' },
+          { name: 'Kigali Serena Hotel', area: 'Kigali City', note: 'Prime base for arrival, dining & city briefings.' }
+        ]
+      }
+    };
+
+    function openDestinationPage(key) {
+      const data = DESTINATION_PAGES[key];
+      if (!data) return;
+      document.getElementById('dest-hero-img').src = data.hero;
+      document.getElementById('dest-hero-img').alt = data.title;
+      document.getElementById('dest-eyebrow').textContent = data.eyebrow;
+      document.getElementById('dest-title').textContent = data.title;
+      document.getElementById('dest-summary').textContent = data.summary;
+      document.getElementById('dest-hotels').innerHTML = data.hotels.map(h => `
+        <div class="p-4 bg-linen-100/70 border border-obsidian-950/8">
+          <p class="text-[9px] uppercase tracking-[0.2em] text-brass-600 mb-1">${h.area}</p>
+          <p class="font-serif text-lg text-obsidian-950 leading-snug">${h.name}</p>
+          <p class="text-xs text-obsidian-800/70 font-light mt-1">${h.note}</p>
+        </div>
+      `).join('');
+      const btn = document.getElementById('dest-inquire-btn');
+      btn.onclick = () => { closeDestinationPage(); openBookingModal(data.inquiryLabel); };
+
+      const modal = document.getElementById('destination-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setScrollLock(true);
+    }
+
+    function closeDestinationPage() {
+      const modal = document.getElementById('destination-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      setScrollLock(false);
+    }
+
+    // GDPR Newsletter Submission (reuses /api/inquiries backend)
+    async function submitNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value.trim();
+      const consent = document.getElementById('nl-gdpr').checked;
+      const btn = document.getElementById('nl-submit-btn');
+      const note = document.getElementById('nl-confirm-note');
+      if (!email || !consent) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Confirming...';
+      try {
+        const res = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: 'Newsletter Subscriber',
+            email,
+            region: 'GDPR Newsletter Opt-In',
+            month: '',
+            travelers: '',
+            notes: `Explicit GDPR consent ticked at ${new Date().toISOString()}`
+          })
+        });
+        if (!res.ok) throw new Error('Failed');
+        document.getElementById('newsletter-form').reset();
+        note.textContent = 'Thank you! Please check your inbox to confirm your subscription.';
+        note.classList.remove('hidden');
+        showToast('Subscription request received — GDPR confirmation noted.');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not subscribe right now. Please try again shortly.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Subscribe';
+      }
     }
 
     function openBookingModal(region) {
