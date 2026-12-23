@@ -1,0 +1,28 @@
+const fs = require('fs');
+const path = require('path');
+
+// Auto-discover all extracted images inside public/images (including subfolders)
+app.get('/api/images', (req, res) => {
+  const imagesRoot = path.join(__dirname, '../public/images');
+  const allowed = /\.(jpe?g|png|webp|avif)$/i;
+  const results = [];
+
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (allowed.test(entry.name)) {
+        const rel = path.relative(path.join(__dirname, '../public'), full).split(path.sep).join('/');
+        results.push({
+          name: entry.name,
+          url: '/' + rel.split('/').map(encodeURIComponent).join('/')
+        });
+      }
+    }
+  }
+
+  walk(imagesRoot);
+  res.json({ count: results.length, images: results });
+});

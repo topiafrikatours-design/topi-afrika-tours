@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230F0E0D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-weight='bold' fill='%23F3EFE8' letter-spacing='1'%3ETA%3C/text%3E%3C/svg%3E" />
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Topi Afrika Tours is your full-service Kenya Destination Management Company (DMC). Private East African safaris, The Fairmont Kenya All-Three Circuit, 4x4 Landcruiser fleet, JKIA & Wilson airport transfers, and hotel bookings nationwide." />
-  <meta name="keywords" content="Kenya DMC, Topi Afrika Tours, Fairmont Kenya All-Three Circuit, Nairobi airport transfer, JKIA transfer, Wilson Airport transfer, 4x4 Landcruiser hire Kenya, Kenya hotel booking, Maasai Mara safari, Mount Kenya Safari Club" />
+  <meta name="description" content="Topi Afrika Tours is your full-service Kenya Destination Management Company (DMC). Private East African safaris, The Fairmont Kenya All-Three Circuit, 4x4 Landcruiser fleet, JKIA & Wilson airport transfers, local & regional bush flights, and hotel bookings nationwide." />
+  <meta name="keywords" content="Kenya DMC, Topi Afrika Tours, Fairmont Kenya All-Three Circuit, Nairobi airport transfer, JKIA transfer, Wilson Airport transfer, 4x4 Landcruiser hire Kenya, Kenya hotel booking, Maasai Mara safari, Mount Kenya Safari Club, Ngerende airstrip, East Africa bush flights" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0F0E0D" />
   <link rel="canonical" href="https://topi-afrika-tours-998630623944.us-central1.run.app/" />
@@ -20,14 +20,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Topi Afrika Tours" />
   <meta property="og:title" content="Topi Afrika Tours | Kenya DMC & The Fairmont Kenya All-Three Circuit" />
-  <meta property="og:description" content="Full-service ground handling across Kenya: Private 4x4 Landcruisers, JKIA & Wilson transfers, nationwide hotel bookings, and the Fairmont Kenya All-Three Circuit." />
+  <meta property="og:description" content="Full-service ground handling across Kenya: Private 4x4 Landcruisers, JKIA & Wilson transfers, bush flight ticketing, nationwide hotel bookings, and the Fairmont Kenya All-Three Circuit." />
   <meta property="og:image" content="https://topi-afrika-tours-998630623944.us-central1.run.app/images/Wildlife/Cheetah%20Sighting%20(1).JPEG" />
   <meta property="og:url" content="https://topi-afrika-tours-998630623944.us-central1.run.app/" />
 
   <!-- Twitter / X Card Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Topi Afrika Tours | Kenya DMC & The Fairmont Kenya All-Three Circuit" />
-  <meta name="twitter:description" content="Private East African safaris, 4x4 Landcruiser fleet, airport transfers, and hotel contracting across Kenya." />
+  <meta name="twitter:description" content="Private East African safaris, 4x4 Landcruiser fleet, airport transfers, bush flights, and hotel contracting across Kenya." />
   <meta name="twitter:image" content="https://topi-afrika-tours-998630623944.us-central1.run.app/images/Wildlife/Cheetah%20Sighting%20(1).JPEG" />
 
   <!-- Google Fonts -->
@@ -69,13 +69,32 @@
     .hero-fallback {
       background: radial-gradient(circle at 75% 30%, #24211D 0%, #0F0E0D 70%);
     }
-    .gallery-tab-active {
+    .gallery-tab-active, .flight-tab-active {
       background-color: #0F0E0D;
       color: #FAF8F4;
       border-color: #0F0E0D;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth cinematic Ken Burns motion for the hero reel */
+    @keyframes kenBurnsZoom {
+      0%   { transform: scale(1.0) translate(0, 0); }
+      100% { transform: scale(1.08) translate(-1%, -1%); }
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.6s ease-in-out;
+      will-change: opacity, transform;
+    }
+    .hero-slide.active {
+      opacity: 0.58;
+      animation: kenBurnsZoom 9s ease-in-out forwards;
+    }
     .safe-bottom-fab {
       bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     }
@@ -110,12 +129,13 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-[11px] uppercase tracking-[0.2em] text-obsidian-800/75">
-        <a href="#dmc-services" class="hover:text-obsidian-950 transition">DMC Services</a>
+      <nav class="hidden md:flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] text-obsidian-800/75">
+        <a href="#dmc-services" class="hover:text-obsidian-950 transition">DMC</a>
         <a href="#fairmont-circuit" class="hover:text-obsidian-950 transition">Circuit</a>
         <a href="#destinations" class="hover:text-obsidian-950 transition">Destinations</a>
+        <a href="#flights" class="hover:text-obsidian-950 transition">Flights</a>
         <a href="#gallery" class="hover:text-obsidian-950 transition">Gallery</a>
-        <a href="#fleet" class="hover:text-obsidian-950 transition">Fleet &amp; Transfers</a>
+        <a href="#fleet" class="hover:text-obsidian-950 transition">Fleet</a>
         <a href="#investment" class="hover:text-obsidian-950 transition">Investment</a>
       </nav>
 
@@ -150,6 +170,7 @@
       <a href="#dmc-services" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">DMC Services</a>
       <a href="#fairmont-circuit" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">The Circuit</a>
       <a href="#destinations" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Destinations</a>
+      <a href="#flights" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Flights &amp; Airstrips</a>
       <a href="#gallery" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Gallery</a>
       <a href="#fleet" onclick="closeMobileMenu()" class="block py-3.5 px-2 border-b border-obsidian-950/5 text-obsidian-950 active:bg-linen-100">Fleet &amp; Transfers</a>
       <a href="#investment" onclick="closeMobileMenu()" class="block py-3.5 px-2 text-obsidian-950 active:bg-linen-100">Investment</a>
@@ -160,41 +181,44 @@
 
     <!-- 1. HERO SECTION -->
     <section class="relative hero-fallback text-linen-50 overflow-hidden">
-      <img
-        src="/images/Wildlife/Cheetah%20Sighting%20(1).JPEG"
-        onerror="this.style.display='none';"
-        alt="Cheetah sighting on safari with Topi Afrika Tours"
-        class="absolute inset-0 w-full h-full object-cover opacity-55"
-      />
+      <!-- Moving Kenyan Reel: Mara, Mt. Kenya, Unique Birds, Coast Beach & Tsavo -->
+      <div id="hero-reel" class="absolute inset-0" aria-hidden="true">
+        <img
+          src="/images/Wildlife/Cheetah%20Sighting%20(1).JPEG"
+          onerror="this.style.display='none';"
+          alt="Cheetah sighting in the Maasai Mara"
+          class="hero-slide active"
+        />
+        <img
+          src="/images/Mt.%20Kenya%206.jpg"
+          onerror="this.style.display='none';"
+          alt="Fairmont Mount Kenya Safari Club"
+          class="hero-slide"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1551085254-e96b210db58a?auto=format&fit=crop&w=1600&q=80"
+          onerror="this.style.display='none';"
+          alt="Unique Kenyan birdlife"
+          class="hero-slide"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+          onerror="this.style.display='none';"
+          alt="Diani & Kenya turquoise coast beach"
+          class="hero-slide"
+        />
+        <img
+          src="/images/SHETANILAVA.jpg"
+          onerror="this.style.display='none';"
+          alt="Shetani Lava Flow in Tsavo West National Park"
+          class="hero-slide"
+        />
+      </div>
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/60 to-obsidian-950/35"></div>
-
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-32 lg:py-36">
-        <div class="max-w-3xl">
-          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.3em] text-brass-500 mb-4 sm:mb-6">
-            Karen, Nairobi &bull; Kenya DMC &amp; Private Safaris
-          </p>
-          <h1 class="font-serif text-[2.3rem] sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight mb-5 sm:mb-6">
-            The Fairmont Kenya <br class="hidden sm:block" />
-            <span class="italic text-linen-200">All-Three Circuit</span>
-          </h1>
-          <p class="text-sm sm:text-base text-linen-200/85 font-light max-w-xl leading-relaxed mb-8 sm:mb-10">
-            Your full-service Kenya Destination Management Company: private safaris, extended 4&times;4 Landcruiser hire, 24/7 JKIA &amp; Wilson airport transfers, and contracted hotel bookings nationwide.
-          </p>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 no-print">
-            <button
-              type="button"
-              onclick="openBookingModal('The Fairmont Kenya All-Three Circuit')"
-              class="w-full sm:w-auto px-8 py-4 sm:py-3.5 bg-linen-50 text-obsidian-950 hover:bg-brass-500 hover:text-linen-50 active:bg-brass-500 active:text-linen-50 text-[11px] uppercase tracking-[0.22em] font-medium transition"
-            >
-              Reserve Your Dates
-            </button>
-            <a
-              href="#dmc-services"
-              class="w-full sm:w-auto text-center px-8 py-4 sm:py-3.5 border border-linen-50/35 text-linen-50 hover:border-linen-50 text-[11px] uppercase tracking-[0.22em] transition"
-            >
-              Explore DMC Services &darr;
-            </a>
-          </div>
+      <!-- Subtle caption pill showing the active reel scene -->
+      <div class="hidden sm:block absolute bottom-6 right-6 z-10 text-[10px] uppercase tracking-[0.22em] text-linen-200/75 bg-obsidian-950/45 backdrop-blur-sm px-3 py-1.5 border border-linen-50/15">
+        <span id="hero-reel-caption">Maasai Mara &bull; Big Cats</span>
+      </div>
         </div>
       </div>
     </section>
@@ -414,10 +438,10 @@
             <div>
               <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80"
+                  src="/images/Tanzania%201.jpg"
                   loading="lazy"
                   onerror="this.style.display='none';"
-                  alt="Serengeti plains in Tanzania"
+                  alt="Elephant beneath Mount Kilimanjaro in Tanzania"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -444,10 +468,10 @@
             <div>
               <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80"
+                  src="/images/Magical-encounters-with-the-mountain-gorillas-of-Bwindi.jpg"
                   loading="lazy"
                   onerror="this.style.display='none';"
-                  alt="Lush highlands and savanna in Uganda"
+                  alt="Mountain gorillas in Bwindi Impenetrable Forest, Uganda"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -474,10 +498,10 @@
             <div>
               <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=80"
+                  src="/images/Rwanda4.jpg"
                   loading="lazy"
                   onerror="this.style.display='none';"
-                  alt="Misty mountain ranges in Rwanda"
+                  alt="Mountain gorilla overlooking misty hills in Rwanda"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -502,6 +526,40 @@
       </div>
     </section>
 
+    <!-- 4C. COMPREHENSIVE EAST AFRICA AIRSTRIPS & BUSH FLIGHT DESK -->
+    <section id="flights" class="py-14 sm:py-24 bg-obsidian-950 text-linen-50 hairline-t">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-8 sm:pb-10 border-b border-linen-50/15">
+          <div>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-brass-500 mb-2">Concierge Flight Desk</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal">Local &amp; East Africa Airstrips</h2>
+            <p class="text-xs sm:text-sm text-linen-200/75 font-light mt-2 max-w-xl leading-relaxed">
+              We book and ticket scheduled bush flights and regional connections via Safarilink, AirKenya, Jambojet, Coastal Aviation, Auric Air, and Kenya Airways.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingModal('Flight Ticket Request (Local / East Africa)')"
+            class="self-start md:self-auto px-6 py-3.5 bg-linen-50 text-obsidian-950 hover:bg-brass-500 hover:text-linen-50 text-[10px] uppercase tracking-[0.2em] font-medium transition shrink-0"
+          >
+            Request Flight Quote &rarr;
+          </button>
+        </div>
+
+        <!-- Country Filter Tabs for Airstrips -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-7 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 no-print" role="tablist" aria-label="Filter airstrips by country">
+          <button type="button" onclick="filterAirstrips('kenya', this)" class="flight-tab flight-tab-active shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-linen-50/25 transition">Kenya (All Airstrips)</button>
+          <button type="button" onclick="filterAirstrips('tanzania', this)" class="flight-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-linen-50/25 text-linen-100 hover:border-linen-50 transition">Tanzania &amp; Zanzibar</button>
+          <button type="button" onclick="filterAirstrips('uganda', this)" class="flight-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-linen-50/25 text-linen-100 hover:border-linen-50 transition">Uganda</button>
+          <button type="button" onclick="filterAirstrips('rwanda', this)" class="flight-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-linen-50/25 text-linen-100 hover:border-linen-50 transition">Rwanda</button>
+        </div>
+
+        <div id="airstrips-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-6 sm:pt-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
     <!-- 5. CURATED PROPERTY PHOTO GALLERY (Filterable + Lightbox) -->
     <section id="gallery" class="py-14 sm:py-24 bg-linen-100 hairline-t hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -517,6 +575,9 @@
             <button type="button" onclick="filterGallery('norfolk', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">The Norfolk</button>
             <button type="button" onclick="filterGallery('mtkenya', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Mount Kenya</button>
             <button type="button" onclick="filterGallery('mara', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Mara Safari Club</button>
+            <button type="button" onclick="filterGallery('amboseli', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Amboseli</button>
+            <button type="button" onclick="filterGallery('rwanda', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Rwanda</button>
+            <button type="button" onclick="filterGallery('uganda', this)" class="gallery-tab shrink-0 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] border border-obsidian-950/20 text-obsidian-950 hover:border-obsidian-950 transition">Uganda</button>
           </div>
         </div>
 
@@ -880,6 +941,7 @@
             <option value="Tanzania: Serengeti & Ngorongoro">Tanzania: Serengeti &amp; Ngorongoro</option>
             <option value="Uganda: Gorilla & Wildlife Safari">Uganda: Gorilla &amp; Wildlife Safari</option>
             <option value="Rwanda: Gorilla & Kigali Retreat">Rwanda: Gorilla &amp; Kigali Retreat</option>
+            <option value="Flight Ticket Request (Local / East Africa)">Flight Ticket Request (Local / East Africa)</option>
             <option value="4x4 Landcruiser Hire">4x4 Landcruiser Hire</option>
             <option value="Airport Transfer (JKIA / Wilson)">Airport Transfer (JKIA / Wilson)</option>
             <option value="Kenya Hotel Booking">Kenya Hotel Booking</option>
@@ -899,7 +961,7 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="inq-month" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Travel Month</label>
+            <label for="inq-month" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Travel Month / Dates</label>
             <input id="inq-month" name="month" type="text" placeholder="e.g. August 2027" class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600" />
           </div>
           <div>
@@ -909,7 +971,7 @@
         </div>
         <div>
           <label for="inq-notes" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian-800/65 mb-1">Notes</label>
-          <textarea id="inq-notes" name="notes" rows="3" placeholder="Special requests, flight times, dietary needs, or preferred hotels..." class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600"></textarea>
+          <textarea id="inq-notes" name="notes" rows="3" placeholder="Special requests, flight routes (e.g. WIL–Ngerende), dietary needs, or preferred hotels..." class="w-full bg-white border border-obsidian-950/15 px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-brass-600"></textarea>
         </div>
         <button id="inq-submit-btn" type="submit" class="w-full py-4 sm:py-3.5 bg-obsidian-950 hover:bg-brass-700 text-linen-50 text-[11px] uppercase tracking-[0.22em] transition">
           Submit Private Inquiry &rarr;
@@ -997,6 +1059,65 @@
       }
     });
 
+    // Comprehensive East Africa Airstrips & Regional Airports Directory
+    const AIRSTRIPS_DATA = {
+      kenya: [
+        { region: 'Nairobi Hubs', strips: ['Jomo Kenyatta Intl (NBO)', 'Wilson Airport (WIL)'] },
+        { region: 'Maasai Mara', strips: ['Ngerende (Fairmont Mara)', 'Musiara', 'Kichwa Tembo', 'Keekorok (KEU)', 'Serena Mara', 'Ol Kiombo (OLX)', 'Angama / Mara North', 'Siana Springs', 'Cottars / Olare Orok'] },
+        { region: 'Mount Kenya & Laikipia', strips: ['Nanyuki (NYK)', 'Kamok (Ol Pejeta)', 'Lewa Downs', 'Loisaba', 'Borana / Segera', 'Naro Moru', 'Mpala / Sosian'] },
+        { region: 'Northern Frontier', strips: ['Samburu / Kalama (UAS)', 'Buffalo Springs', 'Oryx / Shaba', 'Meru (Mulika / Kinna)', 'Sarara / Namunyak', 'Lodwar (LOK)', 'Lokichoggio (LKG)'] },
+        { region: 'Amboseli, Chyulu & Tsavo', strips: ['Amboseli (ASV)', 'Ol Donyo / Chyulu', 'Finch Hattons', 'Tsavo West (Kilaguni)', 'Tsavo East (Voi / Satao)', 'Taita Hills / Salt Lick'] },
+        { region: 'Kenya Coast & Rift Valley', strips: ['Mombasa Intl (MBA)', 'Diani / Ukunda (UKA)', 'Malindi (MYD)', 'Lamu / Manda (LAU)', 'Vipingo Ridge (VPG)', 'Kisumu (KIS)', 'Eldoret (EDL)', 'Naivasha / Loldia', 'Naboisho / Soysambu'] }
+      ],
+      tanzania: [
+        { region: 'International Gateways', strips: ['Kilimanjaro Intl (JRO)', 'Arusha Airport (ARK)', 'Julius Nyerere Dar (DAR)', 'Zanzibar Intl (ZNZ)'] },
+        { region: 'Serengeti & Ngorongoro', strips: ['Seronera (SEU)', 'Kogatende (North Mara)', 'Lobo', 'Grumeti / Sasakwa', 'Kusini', 'Ndutu', 'Lake Manyara (LKY)', 'Kuro (Tarangire)'] },
+        { region: 'Southern & Western Circuit', strips: ['Ruaha / Msembe', 'Jongomero', 'Nyerere / Selous (Mtemere)', 'Siwandu / Beho Beho', 'Katavi / Ikuu', 'Mahale / Greystoke'] },
+        { region: 'Zanzibar & Coast', strips: ['Pemba Island (PMA)', 'Mafia Island (MFA)', 'Tanga (TGT)', 'Pangani'] }
+      ],
+      uganda: [
+        { region: 'Central & City Hubs', strips: ['Entebbe Intl (EBB)', 'Kajjansi Airfield'] },
+        { region: 'Gorilla & Primate Parks', strips: ['Kihihi (North Bwindi)', 'Kisoro (South Bwindi / Mgahinga)', 'Kasese (KSE / Kibale & Rwenzori)'] },
+        { region: 'Savanna & Falls Parks', strips: ['Mweya (Queen Elizabeth)', 'Ishasha', 'Pakuba (Murchison Falls)', 'Bugungu / Chobe', 'Kidepo / Apoka', 'Semliki', 'Mbarara / Lake Mburo'] }
+      ],
+      rwanda: [
+        { region: 'International & Regional', strips: ['Kigali Intl (KGL)', 'Kamembe (KME / Nyungwe)', 'Gisenyi / Rubavu (GYI)'] },
+        { region: 'Safari & Helipad Links', strips: ['Volcanoes / Musanze (Helipad)', 'Akagera (Ruzizi / Magashi)', 'Nyungwe House (Helipad)'] }
+      ]
+    };
+
+    function renderAirstrips(country = 'kenya') {
+      const grid = document.getElementById('airstrips-grid');
+      if (!grid) return;
+      const groups = AIRSTRIPS_DATA[country] || AIRSTRIPS_DATA.kenya;
+      grid.innerHTML = groups.map(g => `
+        <div class="p-6 bg-obsidian-900/70 border border-linen-50/12 flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-brass-500 mb-2">${country}</p>
+            <h3 class="font-serif text-2xl text-linen-50 mb-4">${g.region}</h3>
+            <ul class="space-y-1.5 text-xs text-linen-200/80 font-light">
+              ${g.strips.map(s => `<li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-brass-500 mt-1.5 shrink-0"></span><span>${s}</span></li>`).join('')}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingModal('Flight Ticket: ${g.region} (${country.charAt(0).toUpperCase() + country.slice(1)})')"
+            class="mt-6 pt-4 border-t border-linen-50/12 text-left text-[10px] uppercase tracking-[0.2em] text-brass-500 hover:text-linen-50 font-medium transition"
+          >
+            Book ${g.region} Flight &rarr;
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterAirstrips(country, btnEl) {
+      document.querySelectorAll('.flight-tab').forEach(b => b.classList.remove('flight-tab-active'));
+      if (btnEl) btnEl.classList.add('flight-tab-active');
+      renderAirstrips(country);
+    }
+
+    renderAirstrips('kenya');
+
     // Curated Real Photos for All Three Properties
     const GALLERY_ITEMS = [
       // Chapter I: Fairmont The Norfolk
@@ -1012,13 +1133,33 @@
       { src: '/images/Mt.%20Kenya%207.jpg', property: 'mtkenya', label: 'Mount Kenya Safari Club', caption: 'Highland Aerial View' },
       { src: '/images/Mt.%20Kenya%204.jpg', property: 'mtkenya', label: 'Mount Kenya Safari Club', caption: 'Sunny Poolside Terrace' },
       { src: '/images/Mt%20Kenya%20Safari%20Club%203.jpg', property: 'mtkenya', label: 'Mount Kenya Safari Club', caption: 'Estate Panorama' },
+      // Mount Kenya Peaks & Alpine Lakes
+      { src: '/images/Mt.%20Kenya%20Peak1.jpg', property: 'mtkenya', label: 'Mount Kenya', caption: 'Batian & Nelion Peaks' },
+      { src: '/images/Mt.kenya%20peak2.jpg', property: 'mtkenya', label: 'Mount Kenya', caption: 'Summit Above the Clouds' },
+      { src: '/images/mT.%20kENYA1.jpg', property: 'mtkenya', label: 'Mount Kenya', caption: 'Alpine Tarn & Cliffs' },
+      { src: '/images/mT.%20kENYA2.jpg', property: 'mtkenya', label: 'Mount Kenya', caption: 'Misty Highland Lake' },
+      { src: '/images/mT.%20kENYA3.jpg', property: 'mtkenya', label: 'Mount Kenya', caption: 'Glacial Lake Michaelson' },
+      { src: '/images/mT.%20kENYA6.jpg', property: 'mtkenya', label: 'Mount Kenya', caption: 'Giant Lobelia & Tarn' },
       // Chapter III: Fairmont Mara Safari Club
       { src: '/images/Tented%20Camp/MAR-%20Riverfront%20Tent%20Exterior.JPG', property: 'mara', label: 'Mara Safari Club', caption: 'Riverfront Tent' },
       { src: '/images/Bush%20Breakfast/Bush%20Breakfast.jpg', property: 'mara', label: 'Mara Safari Club', caption: 'Private Bush Breakfast' },
       { src: '/images/Sundowner/Sundowner%20(1).JPEG', property: 'mara', label: 'Mara Safari Club', caption: 'Savannah Sundowner' },
       { src: '/images/Wildlife/Cheetah%20Sighting%20(1).JPEG', property: 'mara', label: 'Mara Safari Club', caption: 'Cheetah Encounter' },
       { src: '/images/Wildlife/Elephant%20Sighting%20(3).JPEG', property: 'mara', label: 'Mara Safari Club', caption: 'Mara Elephants' },
-      { src: '/images/Safari%20Cruiser/_BRM4572.jpeg', property: 'mara', label: 'Mara Safari Club', caption: 'Private 4x4 Land Cruiser' }
+      { src: '/images/Safari%20Cruiser/_BRM4572.jpeg', property: 'mara', label: 'Mara Safari Club', caption: 'Private 4x4 Land Cruiser' },
+      { src: '/images/Mara%20Migration%201.jpg', property: 'mara', label: 'Maasai Mara', caption: 'Great Migration River Crossing' },
+      // Amboseli National Park
+      { src: '/images/Amboseli%201.jpg', property: 'amboseli', label: 'Amboseli National Park', caption: 'Tusker Beneath Kilimanjaro' },
+      { src: '/images/Amboseli%203.jpg', property: 'amboseli', label: 'Amboseli National Park', caption: 'Golden Dawn Elephant Walk' },
+      // Rwanda: Volcanoes & Virungas
+      { src: '/images/Rwanda1.jpg', property: 'rwanda', label: 'Rwanda', caption: 'Misty Virunga Volcanoes' },
+      { src: '/images/Rwanda%202.jpg', property: 'rwanda', label: 'Rwanda', caption: 'Mountain Gorilla Family' },
+      { src: '/images/Rwanda4.jpg', property: 'rwanda', label: 'Rwanda', caption: 'Silverback Overlooking the Hills' },
+      // Uganda: Ishasha Tree-Climbing Lions
+      { src: '/images/Uganda%203_2.jpg', property: 'uganda', label: 'Uganda', caption: 'Ishasha Lion Resting in Fig Tree' },
+      { src: '/images/Uganda%204_2.jpg', property: 'uganda', label: 'Uganda', caption: 'Pride of Tree-Climbing Lions' },
+      { src: '/images/Uganda%205_2.jpg', property: 'uganda', label: 'Uganda', caption: 'Pair of Lions in the Canopy' },
+      { src: '/images/Uganda%206.jpg', property: 'uganda', label: 'Uganda', caption: 'Afternoon Nap in the Fig Tree' }
     ];
 
     function renderGallery(filter = 'all') {
@@ -1074,13 +1215,28 @@
 
     renderGallery('all');
 
-    function showToast(msg) {
-      const el = document.getElementById('toast-banner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 4500);
-    }
+    // Hero Cinematic Moving Reel Rotation
+    (function startHeroReel() {
+      const slides = document.querySelectorAll('#hero-reel .hero-slide');
+      const captionEl = document.getElementById('hero-reel-caption');
+      const captions = [
+        'Maasai Mara • Big Cats',
+        'Fairmont Mount Kenya Safari Club',
+        'Kenya • Unique Birdlife',
+        'Kenya Coast • Diani Beach',
+        'Tsavo West • Shetani Lava Flow'
+      ];
+      if (!slides.length) return;
+      let idx = 0;
+      setInterval(() => {
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        // Re-trigger Ken Burns animation cleanly
+        void slides[idx].offsetWidth;
+        slides[idx].classList.add('active');
+        if (captionEl && captions[idx]) captionEl.textContent = captions[idx];
+      }, 6500);
+    })();
 
     function updateNairobiClockAndSeason() {
       try {
@@ -1210,7 +1366,7 @@
       tanzania: {
         eyebrow: 'East Africa • Serengeti, Ngorongoro & Zanzibar',
         title: 'Tanzania',
-        hero: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80',
+        hero: '/images/Tanzania%201.jpg',
         summary: 'From the Great Migration across the Serengeti and big cats inside the Ngorongoro Crater to barefoot luxury along Zanzibar’s spice coast—coordinated with private 4x4 vehicles and scheduled bush flights.',
         inquiryLabel: 'Tanzania: Serengeti & Ngorongoro',
         hotels: [
@@ -1223,7 +1379,7 @@
       uganda: {
         eyebrow: 'East Africa • Bwindi, Kibale & Murchison Falls',
         title: 'Uganda',
-        hero: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80',
+        hero: '/images/Magical-encounters-with-the-mountain-gorillas-of-Bwindi.jpg',
         summary: 'Encounter endangered mountain gorillas in Bwindi Impenetrable Forest, track chimpanzees through Kibale, and pair rainforest mornings with classic boat safaris along the Nile.',
         inquiryLabel: 'Uganda: Gorilla & Wildlife Safari',
         hotels: [
@@ -1236,7 +1392,7 @@
       rwanda: {
         eyebrow: 'East Africa • Kigali, Volcanoes & Nyungwe',
         title: 'Rwanda',
-        hero: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1400&q=80',
+        hero: '/images/Rwanda4.jpg',
         summary: 'Known as the Land of a Thousand Hills, Rwanda offers effortless helicopter transfers, world-class gorilla trekking permits, tea-estate retreats in Nyungwe, and refined hospitality in Kigali.',
         inquiryLabel: 'Rwanda: Gorilla & Kigali Retreat',
         hotels: [
